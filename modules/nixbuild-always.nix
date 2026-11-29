@@ -30,6 +30,16 @@
                 "gccarch-armv7-a"
               ];
             }
+            {
+              hostName = "eu.nixbuild.net";
+              system = "aarch64-linux";
+              maxJobs = 100;
+              supportedFeatures = [
+                "benchmark"
+                "big-parallel"
+                "gccarch-armv7-a"
+              ];
+            }
           ];
         };
       };
