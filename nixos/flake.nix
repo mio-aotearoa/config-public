@@ -367,7 +367,8 @@
     };
     nixpak-apps = {
       # pin niche inputs to avoid bad people taking over.
-      url = "github:Murkiness4095/nixpak-apps/88a4b03b95f9b43c016a24fed339ad1f7ec8a2c4";
+      #url = "github:Murkiness4095/nixpak-apps/88a4b03b95f9b43c016a24fed339ad1f7ec8a2c4";
+      url = "github:mio-aotearoa/nixpak-apps/patch-1";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpak.follows = "nixpak";
     };
