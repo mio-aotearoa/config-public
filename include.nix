@@ -53,6 +53,7 @@ customize
     pkg:
     builtins.elem (lib.getName pkg) [
       "flatlaf"
+      "postgresql-jdbc"
       "lmstudio-bionic"
       "skate3recomp"
       "rexglue-skate3-sdk"
