@@ -50,7 +50,7 @@
                 stuntrally
                 diffoscope
                 ;
-              inherit (pkgs-pin4) ollama;
+              inherit (pkgs-pin3) ollama;
             }
             // lib.optionalAttrs prev.stdenv.hostPlatform.isAarch64 {
               inherit (pkgs-stable) atuin;
