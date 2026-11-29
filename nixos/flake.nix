@@ -420,11 +420,13 @@
                 })
               */
               # conflicts. https://github.com/NixOS/nixpkgs/pull/525012 nixos/hardware/printers: make ensure-printers partOf cups
-              (fetchpatch {
-                name = "systemd-boot: add options for entry naming and date format";
-                url = "https://github.com/NixOS/nixpkgs/pull/516959.diff";
-                hash = "sha256-cpe1V1wm9jWk/D8vNlXeOHdBlxptmte2gUX3YjyLczE=";
-              })
+              /*
+                (fetchpatch {
+                  name = "systemd-boot: add options for entry naming and date format";
+                  url = "https://github.com/NixOS/nixpkgs/pull/516959.diff";
+                  hash = "sha256-cpe1V1wm9jWk/D8vNlXeOHdBlxptmte2gUX3YjyLczE=";
+                })
+              */
               (fetchpatch {
                 name = "nixos/antigravity: init module";
                 url = "https://github.com/NixOS/nixpkgs/pull/510915.diff";
