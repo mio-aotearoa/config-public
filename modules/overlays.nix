@@ -50,15 +50,10 @@
                 stuntrally
                 diffoscope
                 ;
+              inherit (pkgs-pin4) ollama;
             }
             // lib.optionalAttrs prev.stdenv.hostPlatform.isAarch64 {
               inherit (pkgs-stable) atuin;
-            }
-            // lib.optionalAttrs cudaSupport {
-              # build failed/depdendency build failed with cuda
-              inherit (pkgs')
-                ollama
-                ;
             }
             // lib.optionalAttrs cudaOrRocmSupport {
               # build failed/depdendency build failed with cuda
