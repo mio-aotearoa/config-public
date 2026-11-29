@@ -52,6 +52,7 @@ customize
   allowUnfreeNonSourcePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
+      "flatlaf"
       "lmstudio-bionic"
       "skate3recomp"
       "rexglue-skate3-sdk"
