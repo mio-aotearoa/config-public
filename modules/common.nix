@@ -162,6 +162,7 @@
         lib,
         pkgs,
         system,
+        options,
         ...
       }:
       let
