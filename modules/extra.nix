@@ -37,6 +37,7 @@ let
       openscad
       qpdf # decrypt pdf
       pandoc
+      esptool
     ]
     ++ lib.optional (
       inputs.mio.packages.${pkgs.stdenv.hostPlatform.system} ? forester
