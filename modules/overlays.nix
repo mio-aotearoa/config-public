@@ -106,7 +106,6 @@
                 trayscale
                 nixtamal
                 comaps
-                remmina
                 evince
                 famistudio
                 krita
