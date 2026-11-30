@@ -48,7 +48,9 @@
                 xfce4-terminal
                 android-translation-layer
                 stuntrally
+                diffoscope
                 ;
+              inherit (pkgs-pin3) ollama;
             }
             // lib.optionalAttrs prev.stdenv.hostPlatform.isAarch64 {
               inherit (pkgs-stable) atuin;
@@ -112,6 +114,8 @@
                 gimp
                 kicad
                 freecad
+                libreoffice
+                xpipe
                 ;
             }
           )

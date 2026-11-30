@@ -16,7 +16,7 @@
       with _include;
       {
         environment.systemPackages = with pkgs; [
-          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.zen-browser-bin
+          #inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.zen-browser-bin
         ];
 
         systemPackages_hardened = with pkgs; [
@@ -112,7 +112,7 @@
           (lib.hiPrio pkgs.aseprite) # lib.hiPrio: a file colliding with libresprite
           #davinci-resolve
           lmstudio
-          lmstudio-bionic
+          (lib.hiPrio lmstudio-bionic) # lms conflicting with lmstudio
           google-chrome # does antigravity only work with google-chrome?
           code-cursor
         ];
@@ -238,16 +238,19 @@
       with _include;
       {
         environment.systemPackages = with pkgs; [
+          signal-desktop
           #nur.repos.mio.telegram-mac
           #nur.repos.mio.mac-apk
           nur.repos.mio.onlyswitch
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.electerm
-          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.steamac
+          #inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.steamac
+          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.balena-etcher
           racket
           calibre
           prusa-slicer
           gimp
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.kdenlive_patched
+          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.sentinel
           kicad
           freecad
 
@@ -285,7 +288,7 @@
           "microsoft-teams"
           "adobe-acrobat-reader"
           #"adobe-creative-cloud"
-          "signal"
+          #"signal"
           #"rider"
           "wave"
           "lm-studio"
@@ -301,7 +304,7 @@
           "prismlauncher"
           "openzfs" # or manually upgrade with https://github.com/openzfsonosx/openzfs-fork/releases
           "betterdisplay"
-          "balenaetcher"
+          #"balenaetcher"
           #"microsoft-edge"
           #"cleanshot"
           "cloudflare-warp"
@@ -317,7 +320,7 @@
           "karabiner-elements"
           "logi-options+"
           "rustdesk"
-          "alienator88-sentinel"
+          #"alienator88-sentinel"
           # Good Linux GUI packages:
           #"kicad"
           #"kdenlive"

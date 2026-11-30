@@ -7,10 +7,6 @@
   ...
 }:
 {
-  imports = [
-    #../../../../mac/newinstall.nix
-  ];
-
   networking.hostName = "NixMac";
 
   home-manager.users.user = (
@@ -48,23 +44,27 @@
     #fdroidserver
     #sdkmanager # IT IS INSTALLING LINUX BINARY ON THE MAC
     supertuxkart
+    nur.repos.mio.kate_patched
+    nur.repos.mio.background-music
+    xquartz
+    xpipe
+    #nur.repos.mio.knockknock
   ];
 
-  #homebrew.onActivation.cleanup = "uninstall"; # why do you put my other apps into trash bin...
+  homebrew.onActivation.cleanup = "uninstall"; # why do you put my other apps into trash bin...
   homebrew.taps = [ "xpipe-io/tap" ];
   homebrew.casks = [
-    "libreoffice"
-    "background-music"
-    "xquartz"
+    #"background-music"
+    #"xquartz"
     "switchresx"
-    "xpipe-io/tap/xpipe"
+    #"xpipe-io/tap/xpipe"
     "crossover"
     "cleanmymac-zh"
     "blockblock"
     #"lulu"
-    "knockknock"
+    #"knockknock"
     # Good Linux GUI packages:
-    "kate"
+    #"kate"
     # NOTE: SOME FONTS ARE INSTALLED FOR PRIMARY USER ONLY
     "font-sf-mono"
     "font-sf-pro"

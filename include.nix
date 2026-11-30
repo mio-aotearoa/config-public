@@ -52,7 +52,12 @@ customize
   allowUnfreeNonSourcePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
+      "flatlaf"
+      "postgresql-jdbc"
+      "com_kohlschutter_junixsocket_junixsocket-native-common"
       "lmstudio-bionic"
+      "skate3recomp"
+      "rexglue-skate3-sdk"
       "chatgpt-primary-runtime"
       "reaper"
       "firefox-esr-140-bin-unwrapped"

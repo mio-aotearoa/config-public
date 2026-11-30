@@ -100,13 +100,18 @@
       in
       with _include;
       {
+        environment.systemPackages = with pkgs; [
+          nur.repos.mio.frame
+          nur.repos.mio.tabby-terminal
+          nur.repos.mio.duckduckgo-browser
+        ];
         homebrew.casks = [
-          "66HEX/frame/frame" # https://github.com/66HEX/frame
-          "duckduckgo"
+          #"66HEX/frame/frame" # https://github.com/66HEX/frame
+          #"duckduckgo"
           "sdformatter"
           "graalvm-jdk"
           "plex"
-          "tabby"
+          #"tabby"
         ];
       };
     nixos =
@@ -134,6 +139,7 @@
           with pkgs;
           [
             kelivo
+            disktree
             inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.ladybird_patched # ladybird
             #gnome-online-accounts-gtk
             #gnome-calendar

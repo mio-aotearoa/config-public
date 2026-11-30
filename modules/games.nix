@@ -2,6 +2,19 @@
 {
   den.aspects.games = {
     description = "Games packages, firejail wrappers, steam, and gamescope";
+    os =
+      args@{
+        config,
+        inputs,
+        lib,
+        pkgs,
+        ...
+      }:
+      {
+        systemPackages_clean = with pkgs; [
+          nur.repos.mio.opensave_patched
+        ];
+      };
     nixos =
       args@{
         config,
@@ -18,13 +31,16 @@
         jovian = config.jovian.steam.enable or false;
       in
       {
+        networking.firewall.allowedTCPPorts = [ 8383 ]; # opensave
+
         # https://github.com/Electrostasy/dots/blob/6438185e9de14610ff4e8a9a82d0079a82a647ec/hosts/terra/gaming.nix#L8C1-L12C5
         boot.kernelModules = [ "ntsync" ];
 
         systemPackages_clean =
           with pkgs;
           [
-            nur.repos.mio.gt3-revisited
+            (offloadPkg nur.repos.mio.gt3-revisited)
+            (offloadPkg nur.repos.mio.skate3recomp)
             #(offloadPkg prismlauncher)
             (offloadPkg ryubing)
             (offloadPkg luanti-client)

@@ -162,6 +162,7 @@
         lib,
         pkgs,
         system,
+        options,
         ...
       }:
       let
@@ -611,10 +612,14 @@
           };
         };
 
-        boot.loader.systemd-boot.includeDistroName = false;
-        boot.loader.systemd-boot.entryNamePrefix = "#";
-        boot.loader.systemd-boot.ambiguousDateFormat = true;
-        boot.loader.systemd-boot.bootCounting.enable = true;
+        boot.loader.systemd-boot =
+          lib.optionalAttrs (options.boot.loader.systemd-boot ? ambiguousDateFormat)
+            {
+              includeDistroName = false;
+              entryNamePrefix = "#";
+              ambiguousDateFormat = true;
+              bootCounting.enable = true;
+            };
 
         # https://github.com/fpletz/flake/blob/b8aadc8b398c00a43ca85f28cf420073b030adad/nixos/modules/hardware/thinkpad-x230.nix#L25-L28
         boot.blacklistedKernelModules = [
@@ -918,7 +923,7 @@
           #iina
           maccy
           keka
-          libreoffice-bin
+          libreoffice
           vlc-bin
           #whisky
           #stats
