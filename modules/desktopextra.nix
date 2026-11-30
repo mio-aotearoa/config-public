@@ -243,7 +243,7 @@
           #nur.repos.mio.mac-apk
           nur.repos.mio.onlyswitch
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.electerm
-          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.steamac
+          #inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.steamac
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.balena-etcher
           racket
           calibre
