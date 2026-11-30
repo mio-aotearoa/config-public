@@ -11,9 +11,8 @@
         ...
       }:
       {
-
         systemPackages_hardened = with pkgs; [
-          nur.repos.mio.isabelle
+          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.isabelle
         ];
       };
     nixos =

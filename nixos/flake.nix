@@ -23,8 +23,8 @@
     nixpkgs.follows = "nixpkgs-unstable";
     #nixpkgs-pin.url = "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1093333.fe13242281a6/nixexprs.tar.zst"; # a commit from nixos-unstable
     #nixpkgs-pin2.url = "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1080855.7a0f122f5090/nixexprs.tar.zst"; # a commit from nixos-unstable
-    #nixpkgs-pin3.url = "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1100280.3ec636362e18/nixexprs.tar.zst"; # a commit from nixos-unstable
-    #nixpkgs-pin4.url = "github:NixOS/nixpkgs/8dc49b8b206a683d1f6605e0fd993c0f5d49c98d"; # a commit from nixos-unstable-small
+    nixpkgs-pin3.url = "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1129576.58d0d3e9d527/nixexprs.tar.zst"; # a commit from nixos-unstable
+    #nixpkgs-pin4.url = "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.zst"; # a commit from nixos-unstable-small
     #nixpkgs-new.url = "github:NixOS/nixpkgs/master";
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
@@ -367,7 +367,8 @@
     };
     nixpak-apps = {
       # pin niche inputs to avoid bad people taking over.
-      url = "github:Murkiness4095/nixpak-apps/88a4b03b95f9b43c016a24fed339ad1f7ec8a2c4";
+      #url = "github:Murkiness4095/nixpak-apps/88a4b03b95f9b43c016a24fed339ad1f7ec8a2c4";
+      url = "github:mio-aotearoa/nixpak-apps/patch-1";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpak.follows = "nixpak";
     };
