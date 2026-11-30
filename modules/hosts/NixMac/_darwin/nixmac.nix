@@ -48,7 +48,7 @@
     nur.repos.mio.background-music
     xquartz
     xpipe
-    nur.repos.mio.knockknock
+    #nur.repos.mio.knockknock
   ];
 
   homebrew.onActivation.cleanup = "uninstall"; # why do you put my other apps into trash bin...
