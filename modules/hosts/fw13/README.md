@@ -1,5 +1,8 @@
 # fw13
 
+Windows 11 VM (SR-IOV GPU passthrough, Looking Glass, Scream): see
+[`_nixos/windows-vm.md`](./_nixos/windows-vm.md).
+
 ## 20261105 dev
 
 ```zsh

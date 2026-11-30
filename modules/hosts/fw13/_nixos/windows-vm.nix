@@ -7,6 +7,54 @@
 
 let
   cpuPinning = true;
+
+  # =======================================================================
+  # Install media (optional). Drop the files below in place and rebuild:
+  # the XML is generated at eval time, so a missing file simply means the
+  # matching CD-ROM is left out. See ./windows-vm.md for how to get them.
+  # =======================================================================
+  isoDir = "/var/lib/libvirt/images";
+  windowsIso = "${isoDir}/win11.iso";
+  virtioWinIso = "${isoDir}/virtio-win.iso";
+
+  # Both CD-ROMs sit on the q35 SATA controller on purpose: Windows Setup can
+  # read them before any virtio driver is loaded, which is what makes it
+  # possible to install viostor from the virtio-win disc. Their target names
+  # (sdb/sdc) must not collide with the virtio-scsi disk, which is sda.
+  sataCdrom =
+    dev: iso:
+    lib.optionalString (builtins.pathExists iso) ''
+      <disk type='file' device='cdrom'>
+        <driver name='qemu' type='raw'/>
+        <source file='${iso}'/>
+        <target dev='${dev}' bus='sata'/>
+        <readonly/>
+      </disk>
+    '';
+
+  # Resolve the GPU's SR-IOV virtual function from sysfs at boot and print it as
+  # "domain bus slot function", so the passthrough does not depend on a
+  # hardcoded PCI address surviving a re-enumeration (see ./windows-vm.md).
+  findGpuVf = pkgs.writeShellScript "find-intel-gpu-vf" ''
+    for dev in /sys/bus/pci/devices/*; do
+      # Only virtual functions, i.e. children of an SR-IOV capable parent.
+      [ -e "$dev/physfn" ] || continue
+      [ "$(cat "$dev/vendor" 2>/dev/null)" = "0x8086" ] || continue
+      case "$(cat "$dev/class" 2>/dev/null)" in
+        0x03*) ;; # display controller
+        *) continue ;;
+      esac
+      bdf="''${dev##*/}"   # 0000:00:02.1
+      dom="''${bdf%%:*}"   # 0000
+      rest="''${bdf#*:}"   # 00:02.1
+      bus="''${rest%%:*}"  # 00
+      rest="''${rest#*:}"  # 02.1
+      slot="''${rest%%.*}" # 02
+      func="''${rest#*.}"  # 1
+      printf '%s %s %s %s\n' "$dom" "$bus" "$slot" "$func"
+      exit 0
+    done
+  '';
 in
 {
   # =======================================================================
@@ -15,6 +63,8 @@ in
   # GPU: Intel Xe3 SR-IOV
   # Display/Audio: Looking Glass & Scream
   # =======================================================================
+  #
+  # Host/guest setup walkthrough: ./windows-vm.md
   #
   # MANUALLY CREATE THE SPARSE 1TB ZVOL FIRST:
   # sudo zfs create -s -V 1TB -o volblocksize=64K razer/nixos/safe/encrypted/user/win-vm
@@ -51,7 +101,8 @@ in
     "kvm-intel"
     "vfio_pci"
     "vfio_iommu_type1"
-    "vfio_virqfd"
+    # vfio_virqfd is no longer a separate module on current kernels (merged into
+    # the vfio core), so it is intentionally not listed here.
   ];
 
   boot.extraModulePackages =
@@ -99,7 +150,17 @@ in
       RemainAfterExit = true;
     };
     script = ''
-      ${pkgs.libvirt}/bin/virsh define ${pkgs.writeText "windows-vm.xml" ''
+      set -euo pipefail
+
+      vf=$(${findGpuVf})
+      if [ -z "$vf" ]; then
+        echo "define-windows-vm: no Intel SR-IOV virtual function found." >&2
+        echo "Check: cat /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs" >&2
+        exit 1
+      fi
+      set -- $vf
+
+      template=${pkgs.writeText "windows-vm.xml" ''
         <domain type='kvm'>
           <name>Windows11</name>
           <memory unit='GiB'>16</memory>
@@ -170,6 +231,10 @@ in
             
             <!-- VirtIO SCSI Controller for thin provisioning / TRIM pass-through -->
             <controller type='scsi' index='0' model='virtio-scsi'/>
+
+            <!-- Install media on SATA: readable by Windows Setup without a virtio driver -->
+            ${sataCdrom "sdb" windowsIso}
+            ${sataCdrom "sdc" virtioWinIso}
             
             <!-- Sparse ZVOL Disk with TRIM support (discard='unmap') -->
             <disk type='block' device='disk'>
@@ -186,12 +251,17 @@ in
               <model type='virtio'/>
             </interface>
 
-            <!-- Intel SR-IOV Passthrough (Automatically targets first VF at 00:02.1) -->
+            <!-- Intel SR-IOV Passthrough (VF address resolved from sysfs at boot) -->
             <hostdev mode='subsystem' type='pci' managed='yes'>
               <source>
-                <address domain='0x0000' bus='0x00' slot='0x02' function='0x1'/>
+                <address domain='@VF_DOMAIN@' bus='@VF_BUS@' slot='@VF_SLOT@' function='@VF_FUNCTION@'/>
               </source>
             </hostdev>
+
+            <!-- TPM 2.0 emulator (swtpm); Windows 11 Setup requires it -->
+            <tpm model='tpm-crb'>
+              <backend type='emulator' version='2.0'/>
+            </tpm>
 
             <!-- Looking Glass Shared Memory -->
             <shmem name='looking-glass'>
@@ -221,6 +291,16 @@ in
           </devices>
         </domain>
       ''}
+
+      sed \
+        -e "s/@VF_DOMAIN@/0x$1/" \
+        -e "s/@VF_BUS@/0x$2/" \
+        -e "s/@VF_SLOT@/0x$3/" \
+        -e "s/@VF_FUNCTION@/0x$4/" \
+        "$template" > /run/windows-vm.xml
+
+      ${pkgs.libvirt}/bin/virsh define /run/windows-vm.xml
+      rm -f /run/windows-vm.xml
     '';
   };
 }
