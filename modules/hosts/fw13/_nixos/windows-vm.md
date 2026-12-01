@@ -147,7 +147,7 @@ Then:
    falls through to the (still empty) virtio disk.
 2. At the disk selection step the virtio disk is invisible because Setup has
    no VirtIO SCSI driver yet. Click **Load driver → Browse**, pick the
-   virtio-win CD-ROM, and select `vioscsi/w11/amd64` (or `vioscsi/2k19/amd64`
+   virtio-win CD-ROM, and select `vioscsi\w11\amd64` (or `vioscsi\2k19\amd64`
    on older builds of the ISO). The 1 TiB disk then appears.
 3. Install normally. If Setup complains about TPM 2.0 or Secure Boot, the
    swtpm-backed TPM device is not running — see Troubleshooting.
