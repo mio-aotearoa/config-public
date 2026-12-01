@@ -80,7 +80,7 @@ let
 in
 {
   # =======================================================================
-  # High-Performance Windows VM Configuration (Intel Lunar Lake / FW13)
+  # High-Performance Windows VM Configuration (Intel Panther Lake / Arc B390)
   # Hypervisor: QEMU/KVM
   # GPU: Intel Xe3 SR-IOV
   # Display/Audio: Looking Glass & Scream
@@ -130,9 +130,10 @@ in
   boot.extraModulePackages =
     with config.boot.kernelPackages;
     lib.mkIf (config.microarch == "intel-ultra-xe") [
-      # Only the bare-QEMU Looking Glass path uses this ring; the libvirt
-      # domain below backs its framebuffer with ivshmem-plain, so nothing
-      # currently consumes it (see ./windows-vm.md, guest-side setup).
+      # Looking Glass's preferred transport (DMA instead of a CPU copy), but
+      # inert as written: kvmfr is not in boot.kernelModules, so /dev/kvmfr0
+      # never appears, and the domain below uses the plain /dev/shm ring.
+      # Wiring it up needs a <qemu:commandline> block; see ./windows-vm.md.
       kvmfr
     ];
 

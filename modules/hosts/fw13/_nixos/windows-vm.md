@@ -1,4 +1,4 @@
-# Windows 11 VM on fw13 (Intel Lunar Lake, SR-IOV GPU passthrough)
+# Windows 11 VM on fw13 (Intel Panther Lake / Arc B390, SR-IOV GPU passthrough)
 
 Everything host-side lives in [`windows-vm.nix`](./windows-vm.nix), which
 import-tree auto-loads because it sits in `_nixos/`. Every option there is
@@ -37,8 +37,10 @@ sudo zfs create -s -V 1TB -o volblocksize=64K razer/nixos/safe/encrypted/user/wi
 
 - `-V 1TB` is the *maximum* size; `-s` makes it sparse, so it only occupies
   what Windows actually writes.
-- `volblocksize=64K` matches the guest's NTFS cluster behaviour and keeps
-  TRIM/UNMAP from turning into tiny writes.
+- `volblocksize=64K` is a Windows-oriented choice: NTFS clusters are 4 KiB,
+  but the extents I/O usually arrives in are around 64 KiB. ZFS's own default
+  is 16K, which costs more metadata but is gentler on small random writes —
+  either works, 64K favours larger blocks and compression.
 - TRIM works because the disk is on a `virtio-scsi` controller with
   `discard='unmap'`, so deleted blocks are returned to the pool.
 
@@ -118,8 +120,9 @@ the easiest way to pick up XML changes.
 ## 4. Verify the host-side passthrough plumbing
 
 ```bash
-# one VF requested on the iGPU?
-cat /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs        # -> 1
+# one VF requested on the iGPU? (this GPU exposes 7)
+cat /sys/bus/pci/devices/0000:00:02.0/sriov_totalvfs        # -> 7
+cat /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs          # -> 1
 
 # the VF itself
 lspci -d 8086: -nn | grep -i -E 'vga|display'             # e.g. 00:02.1
@@ -164,9 +167,15 @@ Looking Glass instead.
    looking-glass releases) and enable "start at login". Configure it for a
    64 MiB ivshmem device — the same number as `<shmem size='M'>64</shmem>` in
    the domain XML. Host side, the ring is the file `/dev/shm/looking-glass`,
-   which is what libvirt backs the device with; the `kvmfr` module that
-   `windows-vm.nix` loads belongs to the bare-QEMU client path and is not used
-   by this domain.
+   which is what libvirt backs the device with, so the client needs no extra
+   arguments.
+
+   Looking Glass's own preferred transport is the `kvmfr` kernel module
+   (it lets the client use the GPU's DMA engine instead of copying frames),
+   but libvirt only backs the ring with `/dev/kvmfr0` when the domain carries
+   a `<qemu:commandline>` block and the device is in libvirt's cgroup ACL.
+   This domain has neither, and `kvmfr` is not even in `boot.kernelModules`,
+   so the module listed in `windows-vm.nix` does nothing here.
 4. **Scream audio**: install the Scream ivshmem audio driver
    (`Scream_ivshmem` package from the scream repo). The guest's audio device is
    the ivshmem ring, not an emulated HD-audio card.
@@ -228,7 +237,7 @@ CD-ROM devices are then left out of the XML entirely.
 | Looking Glass: black screen / won't connect | Point the client at the ring libvirt created: `looking-glass-client -f /dev/shm/looking-glass` (created 0666 root:kvm by the tmpfiles rule, so no root needed). `looking-glass-host` must be running in the guest with a 64 MiB ivshmem device, and ring sizes are fixed at domain start — restart the VM after changing them. |
 | No audio from the guest | The `Scream` driver must be installed in the guest; on the host check `systemctl --user status scream-receiver` and `ls -l /dev/shm/scream-ivshmem`. If QEMU recreates the file with different permissions after a VM restart, restart the receiver (`systemctl --user restart scream-receiver`). |
 | Host feels sluggish with the VM running | 16 GiB static guest RAM (no ballooning) plus `zfs_arc_max_mib = 70000` in `_nixos/default.nix` is a lot of pinned memory. Lower the guest `<memory>`/`<currentMemory>`. |
-| vCPU pinning does nothing sensible | The XML assumes P-cores at `0-3` and E-cores at `4-7`. Verify with `lscpu -e`; adjust the `cputune` block or set `cpuPinning = false`. |
+| vCPU pinning does nothing sensible | The XML assumes P-cores at `0-3` and E-cores at `4-7`. On the Core Ultra X7 358H that is right: `lscpu -e` shows four 4.7–4.8 GHz Lion Cove cores (0–3), eight Skymont cores (4–11) and four low-power ones (12–15), no SMT, which is why `<topology … threads='1'/>`. Verify on a different machine; adjust the `cputune` block or set `cpuPinning = false`. |
 
 ## 10. Firmware, NVRAM and Secure Boot
 
@@ -238,6 +247,13 @@ image named by QEMU's own firmware descriptor
 here; that filename does not exist in `/run/libvirt/nix-ovmf` on current
 nixpkgs, and a domain pointing at it fails to start.
 
+libvirt can also choose the firmware itself (`<os firmware='efi'>`), which is
+normally the recommended mechanism — but not here: it auto-selects the first
+matching descriptor, and `50-edk2-x86_64-secure.json` sorts before
+`60-edk2-x86_64.json`. The guest would silently get the Secure Boot image with
+no keys enrolled, i.e. exactly the failure described below. The explicit
+`loader`/`nvram` paths are deliberate.
+
 UEFI variables (boot order, firmware settings) live in
 `/var/lib/libvirt/qemu/nvram/Windows11_VARS.fd`, created on first start from
 the `edk2-i386-vars.fd` template. Deleting that file resets the guest firmware
@@ -246,9 +262,10 @@ to defaults; the next start recreates it.
 **Secure Boot is off.** `edk2-i386-vars.fd` ships with no keys enrolled, so
 switching `ovmfCode` to `edk2-x86_64-secure-code.fd` and adding
 `<smm state='on'/>` to `<features>` makes the firmware reject Microsoft-signed
-install media with "Security Violation" until a PK/KEK/db is enrolled. Windows
-11 does not need Secure Boot once TPM 2.0 is present, so this is the working
-default. To enable it anyway: boot once into the firmware setup
+install media with "Security Violation" until a PK/KEK/db is enrolled.
+Microsoft's requirement is UEFI with Secure Boot *capable*, not Secure Boot
+enabled, and TPM 2.0 is the hard requirement Setup checks, so this is the
+working default. To enable it anyway: boot once into the firmware setup
 (`sudo virsh start Windows11 --console`, press `Esc` at the splash), enrol the
 Microsoft keys, delete the varstore file, then switch to the secboot image.
 
@@ -258,8 +275,9 @@ Microsoft keys, delete the varstore file, then switch to the secboot image.
 | --- | --- |
 | `cpuPinning` | `true` = 4 pinned vCPUs + topology + emulator pinning to E-cores; `false` = 4 unpinned vCPUs. |
 | `isoDir`, `windowsIso`, `virtioWinIso` | Where the install media are looked for. |
-| `<shmem size='M'>64</shmem>` | Looking Glass framebuffer size; 64 MiB covers 2880×1920. Raise it and the guest's `looking-glass-host` size together, then recreate the domain. |
+| `<shmem size='M'>64</shmem>` | Looking Glass framebuffer size. Its rule is width × height × 4 × 2 + 10 MiB rounded up to a power of two: 2560×1440 → 64, and 2880×1920 → 54 → 64. HDR needs double. Raise it and the guest's `looking-glass-host` size together, then restart the domain — and delete `/dev/shm/looking-glass` first, so QEMU rewrites it at the new size (the tmpfiles rule recreates it on the next boot). |
 | `ovmfCode`, `ovmfVarsTemplate`, `nvramFile` | Firmware image, varstore template and where the persistent UEFI variables live. Point `ovmfCode` at `edk2-x86_64-secure-code.fd` (plus `<smm state='on'/>`) only after enrolling Secure Boot keys — see section 10. |
 | `<memory>` / `<currentMemory>` | Guest RAM (static; equal values mean no ballooning). |
 | `discard='unmap'` on the disk | TRIM pass-through to ZFS — keep it, otherwise the zvol only ever grows. |
+| `kvmfr`, `static_size_mb` | Looking Glass's DMA transport. Inert as configured: the module is not in `boot.kernelModules`, so `/dev/kvmfr0` never exists and the domain uses `/dev/shm/looking-glass` (section 6.3). |
 | `runAsRoot = true` | QEMU runs as root, which is what lets it open the root-owned block zvol (and create the ivshmem rings in `/dev/shm` as the right user). Removing it requires giving the `qemu` user access to both. |
