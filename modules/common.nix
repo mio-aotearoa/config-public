@@ -460,7 +460,7 @@
             (
               (config.boot.loader.grub.enable && config.boot.loader.grub.efiSupport)
               || (config.boot.loader.limine.enable && config.boot.loader.limine.efiSupport)
-              #|| config.boot.loader.refind.enable
+              #|| config.boot.loader.refind.enable # error: The option `boot.loader.refind' can no longer be used since it's been removed. boot.loader.refind has been removed together with pkgs.refind because rEFInd was unmaintained.
             )
             [
               efibootmgr
