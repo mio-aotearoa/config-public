@@ -98,6 +98,14 @@ in
   # freed space automatically back to your `razer` pool!
   # =======================================================================
 
+  # Permit only the libvirt bridge's local DHCP and DNS services through
+  # the host firewall. Without these, guests can send DHCP Discover packets
+  # but receive no offer and fall back to a 169.254.x.x address.
+  networking.firewall.interfaces.virbr0 = lib.mkIf (config.microarch == "intel-ultra-xe") {
+    allowedUDPPorts = [ 53 67 ];
+    allowedTCPPorts = [ 53 ];
+  };
+
   virtualisation.libvirtd = lib.mkIf (config.microarch == "intel-ultra-xe") {
     enable = true;
     qemu = {
