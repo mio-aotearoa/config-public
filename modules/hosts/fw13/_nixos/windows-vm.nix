@@ -7,6 +7,9 @@
 
 let
   cpuPinning = true;
+  # Temporarily disable both ivshmem devices while diagnosing the QEMU/VFIO
+  # crash. Set this back to true to restore Looking Glass and Scream devices.
+  enableIvshmem = false;
 
   # =======================================================================
   # UEFI firmware.
@@ -308,17 +311,21 @@ in
               <target type='virtio' name='org.qemu.guest_agent.0'/>
             </channel>
 
-            <!-- Looking Glass Shared Memory -->
-            <shmem name='looking-glass'>
-              <model type='ivshmem-plain'/>
-              <size unit='M'>64</size>
-            </shmem>
+            ${
+              lib.optionalString enableIvshmem ''
+                <!-- Looking Glass Shared Memory -->
+                <shmem name='looking-glass'>
+                  <model type='ivshmem-plain'/>
+                  <size unit='M'>64</size>
+                </shmem>
 
-            <!-- Scream Audio Shared Memory -->
-            <shmem name='scream-ivshmem'>
-              <model type='ivshmem-plain'/>
-              <size unit='M'>2</size>
-            </shmem>
+                <!-- Scream Audio Shared Memory -->
+                <shmem name='scream-ivshmem'>
+                  <model type='ivshmem-plain'/>
+                  <size unit='M'>2</size>
+                </shmem>
+              ''
+            }
 
             <!-- Inputs -->
             <input type='tablet' bus='usb'/>
@@ -343,6 +350,12 @@ in
         -e "s/@VF_SLOT@/0x$3/" \
         -e "s/@VF_FUNCTION@/0x$4/" \
         "$template" > /run/windows-vm.xml
+
+      # Keep the UUID libvirt assigned on the first definition. Without it,
+      # redefining this named domain is rejected as a UUID/name conflict.
+      if uuid=$(${pkgs.libvirt}/bin/virsh domuuid Windows11 2>/dev/null); then
+        sed -i "/<name>Windows11<\\/name>/a\\          <uuid>$uuid</uuid>" /run/windows-vm.xml
+      fi
 
       ${pkgs.libvirt}/bin/virsh define /run/windows-vm.xml
       rm -f /run/windows-vm.xml

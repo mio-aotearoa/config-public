@@ -114,9 +114,9 @@ sudo virsh list --all          # Windows11 should be listed, shut off
 ```
 
 The unit is a oneshot that resolves the GPU's SR-IOV virtual function from
-sysfs, substitutes it into the XML template and calls `virsh define`. Re-running
-it (`sudo systemctl restart define-windows-vm`) redefines the domain, which is
-the easiest way to pick up XML changes.
+sysfs, substitutes it into the XML template and calls `virsh define`. It keeps
+the existing domain UUID when redefining the VM. Re-running it
+(`sudo systemctl restart define-windows-vm`) picks up XML changes.
 
 ## 4. Verify the host-side passthrough plumbing
 
@@ -278,6 +278,7 @@ Microsoft keys, delete the varstore file, then switch to the secboot image.
 | Knob | Effect |
 | --- | --- |
 | `cpuPinning` | `true` = 4 pinned vCPUs + topology + emulator pinning to E-cores; `false` = 4 unpinned vCPUs. |
+| `enableIvshmem` | Enables the Looking Glass and Scream shared-memory devices. It is temporarily `false` for the current QEMU/VFIO crash test; set it to `true` to restore them. |
 | `isoDir`, `windowsIso`, `virtioWinIso` | Where the install media are looked for. |
 | `<shmem size='M'>64</shmem>` | Looking Glass framebuffer size. Its rule is width × height × 4 × 2 + 10 MiB rounded up to a power of two: 2560×1440 → 64, and 2880×1920 → 54 → 64. HDR needs double. Raise it and the guest's `looking-glass-host` size together, then restart the domain — and delete `/dev/shm/looking-glass` first, so QEMU rewrites it at the new size (the tmpfiles rule recreates it on the next boot). |
 | `ovmfCode`, `ovmfVarsTemplate`, `nvramFile` | Firmware image, varstore template and where the persistent UEFI variables live. Point `ovmfCode` at `edk2-x86_64-secure-code.fd` (plus `<smm state='on'/>`) only after enrolling Secure Boot keys — see section 10. |
