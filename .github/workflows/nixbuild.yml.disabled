@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [fw13, komodo, ipc, macvirt, deck]
+        host: [fw13, komodo, ipc, nixmac-asahi, deck]
     steps:
       - name: Maximize build space
         if: runner.os == 'Linux'
