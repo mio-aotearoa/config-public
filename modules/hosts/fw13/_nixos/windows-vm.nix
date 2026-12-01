@@ -112,6 +112,7 @@ in
     with pkgs;
     lib.mkIf (config.microarch == "intel-ultra-xe") [
       virt-manager
+      virt-viewer
       looking-glass-client
       scream # Audio receiver for PipeWire
     ];
