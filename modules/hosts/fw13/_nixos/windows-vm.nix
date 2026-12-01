@@ -9,6 +9,28 @@ let
   cpuPinning = true;
 
   # =======================================================================
+  # UEFI firmware.
+  # =======================================================================
+  # NixOS symlinks the images that QEMU's own firmware descriptors reference
+  # into /run/libvirt/nix-ovmf, so the names here are edk2-*: there is no
+  # OVMF_CODE.fd in that directory on current nixpkgs, and a domain that points
+  # at it fails to start ("Cannot access storage file").
+  #
+  # Secure Boot stays off on purpose. edk2-i386-vars.fd is a blank varstore
+  # with the Microsoft keys *not* enrolled, so booting the secboot image
+  # (edk2-x86_64-secure-code.fd plus <smm state='on'/>) would reject the
+  # Windows install media with "Security Violation". Windows 11 is happy with
+  # just the emulated TPM below; see ./windows-vm.md to enrol keys first.
+  ovmfDir = "/run/libvirt/nix-ovmf";
+  ovmfCode = "${ovmfDir}/edk2-x86_64-code.fd";
+  ovmfVarsTemplate = "${ovmfDir}/edk2-i386-vars.fd";
+
+  # Persistent UEFI variables next to the rest of libvirt's state, so boot
+  # entries and firmware settings survive a host reboot. libvirt copies the
+  # template above when the domain starts for the first time.
+  nvramFile = "/var/lib/libvirt/qemu/nvram/Windows11_VARS.fd";
+
+  # =======================================================================
   # Install media (optional). Drop the files below in place and rebuild:
   # the XML is generated at eval time, so a missing file simply means the
   # matching CD-ROM is left out. See ./windows-vm.md for how to get them.
@@ -124,6 +146,12 @@ in
 
   systemd.tmpfiles.rules = lib.mkIf (config.microarch == "intel-ultra-xe") [
     "f /dev/shm/scream-ivshmem 0666 root kvm -"
+    # QEMU runs as root here, so it would create the Looking Glass ring with
+    # 0600 root:root and a desktop user could not open it. Pre-create the file
+    # (QEMU reuses and resizes it) so looking-glass-client works unprivileged.
+    "f /dev/shm/looking-glass 0666 root kvm -"
+    # Where libvirt keeps the domain's UEFI varstore.
+    "d /var/lib/libvirt/qemu/nvram 0755 root root -"
   ];
 
   systemd.user.services.scream-receiver = lib.mkIf (config.microarch == "intel-ultra-xe") {
@@ -187,7 +215,8 @@ in
           
           <os>
             <type arch='x86_64' machine='q35'>hvm</type>
-            <loader readonly='yes' type='pflash'>/run/libvirt/nix-ovmf/OVMF_CODE.fd</loader>
+            <loader readonly='yes' type='pflash'>${ovmfCode}</loader>
+            <nvram template='${ovmfVarsTemplate}'>${nvramFile}</nvram>
           </os>
           
           <features>

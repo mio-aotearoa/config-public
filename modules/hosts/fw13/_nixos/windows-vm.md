@@ -17,7 +17,8 @@ started automatically — you start it by hand with `virsh start Windows11`.
 | `/var/lib/libvirt/images/win11.iso` | Windows 11 install media | **you** (step 2, optional) |
 | `/var/lib/libvirt/images/virtio-win.iso` | virtio drivers (viostor/netkvm) | **you** (step 2, optional) |
 | `/etc/libvirt/qemu/Windows11.xml` | the defined domain XML | `virsh define` on boot |
-| `/var/lib/libvirt/qemu/nvram/Windows11_VARS.fd` | UEFI NVRAM (boot entries, Secure Boot vars) | libvirt on first start |
+| `/run/libvirt/nix-ovmf/edk2-x86_64-code.fd` | UEFI firmware code (OVMF) | NixOS `libvirtd-config.service` |
+| `/var/lib/libvirt/qemu/nvram/Windows11_VARS.fd` | UEFI variables, copied once from `edk2-i386-vars.fd` | libvirt on first start |
 | `/var/lib/libvirt/swtpm/<domain-uuid>/` | TPM 2.0 state for the guest | swtpm on first start |
 | `/dev/shm/looking-glass` | 64 MiB framebuffer ring (Looking Glass) | QEMU on start |
 | `/dev/shm/scream-ivshmem` | 2 MiB audio ring (Scream) | tmpfiles rule / QEMU on start |
@@ -122,8 +123,8 @@ lspci -d 8086: -nn | grep -i -E 'vga|display'             # e.g. 00:02.1
 # IOMMU actually on
 dmesg | grep -i -E 'DMAR|IOMMU enabled'
 
-# kvmfr device present and group-accessible
-ls -l /dev/kvmfr*
+# shared-memory rings; these exist once the VM has started at least once
+ls -l /dev/shm/looking-glass /dev/shm/scream-ivshmem
 ```
 
 ## 5. Install Windows
@@ -156,9 +157,12 @@ Looking Glass instead.
 2. **Intel graphics driver** for the passed-through Xe3 VF — install the normal
    Intel Arc/Iris driver package so the guest drives the real GPU.
 3. **Looking Glass host**: install `looking-glass-host` (from the
-   looking-glass releases) and enable "start at login". Its shared-memory size
-   must match the host, which is 64 MiB in both places: `kvmfr
-   static_size_mb=64` and `<shmem size='64'>`.
+   looking-glass releases) and enable "start at login". Configure it for a
+   64 MiB ivshmem device — the same number as `<shmem size='M'>64</shmem>` in
+   the domain XML. Host side, the ring is the file `/dev/shm/looking-glass`,
+   which is what libvirt backs the device with; the `kvmfr` module that
+   `windows-vm.nix` loads belongs to the bare-QEMU client path and is not used
+   by this domain.
 4. **Scream audio**: install the Scream ivshmem audio driver
    (`Scream_ivshmem` package from the scream repo). The guest's audio device is
    the ivshmem ring, not an emulated HD-audio card.
@@ -208,21 +212,45 @@ CD-ROM devices are then left out of the XML entirely.
 | `define-windows-vm` fails: "no Intel SR-IOV virtual function found" | The iGPU did not expose a VF. Check `cat /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs`; if it is `0`, the udev rule did not fire or the `xe` driver lacks SR-IOV support on your kernel. `dmesg \| grep -i iov` for hints. |
 | `virsh define` says the storage file cannot be accessed | The zvol is missing — see step 1. |
 | Setup: "This PC can't run Windows 11" / TPM missing | TPM device not up. `systemctl status libvirtd`, and confirm the domain XML has `<tpm model='tpm-crb'>` (a stale domain defined before this change needs `sudo systemctl restart define-windows-vm`). |
+| `virsh start` fails with "Cannot access storage file '/run/libvirt/nix-ovmf/...'" | The domain was defined by an older version of the module that pointed at `OVMF_CODE.fd`, which does not exist on current nixpkgs. `sudo systemctl restart define-windows-vm`. |
 | Setup sees no disk | Load the `viostor` driver from the virtio-win CD (step 5). |
 | Setup never boots from the CD | Press a key at the boot prompt; or `sudo virsh start Windows11 --console` and press a key in the console. |
 | ISO silently not attached | The XML is generated at eval time — rebuild after copying the file in. `sudo virsh dumpxml Windows11 \| grep cdrom` to confirm. |
-| Looking Glass: black screen / won't connect | `kvmfr` size must be 64 MiB on both sides; `looking-glass-host` must be running in the guest; `/dev/kvmfr0` must exist and be group `kvm-accessible`. |
+| Looking Glass: black screen / won't connect | Point the client at the ring libvirt created: `looking-glass-client -f /dev/shm/looking-glass` (created 0666 root:kvm by the tmpfiles rule, so no root needed). `looking-glass-host` must be running in the guest with a 64 MiB ivshmem device, and ring sizes are fixed at domain start — restart the VM after changing them. |
 | No audio from the guest | The `Scream` driver must be installed in the guest; on the host check `systemctl --user status scream-receiver` and `ls -l /dev/shm/scream-ivshmem`. If QEMU recreates the file with different permissions after a VM restart, restart the receiver (`systemctl --user restart scream-receiver`). |
 | Host feels sluggish with the VM running | 16 GiB static guest RAM (no ballooning) plus `zfs_arc_max_mib = 70000` in `_nixos/default.nix` is a lot of pinned memory. Lower the guest `<memory>`/`<currentMemory>`. |
 | vCPU pinning does nothing sensible | The XML assumes P-cores at `0-3` and E-cores at `4-7`. Verify with `lscpu -e`; adjust the `cputune` block or set `cpuPinning = false`. |
 
-## 10. Knobs in `windows-vm.nix`
+## 10. Firmware, NVRAM and Secure Boot
+
+The guest boots OVMF from `/run/libvirt/nix-ovmf/edk2-x86_64-code.fd`, the
+image named by QEMU's own firmware descriptor
+(`share/qemu/firmware/60-edk2-x86_64.json`). Many guides use `OVMF_CODE.fd`
+here; that filename does not exist in `/run/libvirt/nix-ovmf` on current
+nixpkgs, and a domain pointing at it fails to start.
+
+UEFI variables (boot order, firmware settings) live in
+`/var/lib/libvirt/qemu/nvram/Windows11_VARS.fd`, created on first start from
+the `edk2-i386-vars.fd` template. Deleting that file resets the guest firmware
+to defaults; the next start recreates it.
+
+**Secure Boot is off.** `edk2-i386-vars.fd` ships with no keys enrolled, so
+switching `ovmfCode` to `edk2-x86_64-secure-code.fd` and adding
+`<smm state='on'/>` to `<features>` makes the firmware reject Microsoft-signed
+install media with "Security Violation" until a PK/KEK/db is enrolled. Windows
+11 does not need Secure Boot once TPM 2.0 is present, so this is the working
+default. To enable it anyway: boot once into the firmware setup
+(`sudo virsh start Windows11 --console`, press `Esc` at the splash), enrol the
+Microsoft keys, delete the varstore file, then switch to the secboot image.
+
+## 11. Knobs in `windows-vm.nix`
 
 | Knob | Effect |
 | --- | --- |
 | `cpuPinning` | `true` = 4 pinned vCPUs + topology + emulator pinning to E-cores; `false` = 4 unpinned vCPUs. |
 | `isoDir`, `windowsIso`, `virtioWinIso` | Where the install media are looked for. |
-| `kvmfr static_size_mb=64` + `<shmem size='M'>64</shmem>` | Looking Glass framebuffer size. 64 MiB covers 2880×1920; raise both together for higher resolutions. |
+| `<shmem size='M'>64</shmem>` | Looking Glass framebuffer size; 64 MiB covers 2880×1920. Raise it and the guest's `looking-glass-host` size together, then recreate the domain. |
+| `ovmfCode`, `ovmfVarsTemplate`, `nvramFile` | Firmware image, varstore template and where the persistent UEFI variables live. Point `ovmfCode` at `edk2-x86_64-secure-code.fd` (plus `<smm state='on'/>`) only after enrolling Secure Boot keys — see section 10. |
 | `<memory>` / `<currentMemory>` | Guest RAM (static; equal values mean no ballooning). |
 | `discard='unmap'` on the disk | TRIM pass-through to ZFS — keep it, otherwise the zvol only ever grows. |
 | `runAsRoot = true` | QEMU runs as root (needed for the block zvol and `/dev/kvmfr*`). Removing it requires ownership fixes for both. |
