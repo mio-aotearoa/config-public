@@ -130,6 +130,9 @@ in
   boot.extraModulePackages =
     with config.boot.kernelPackages;
     lib.mkIf (config.microarch == "intel-ultra-xe") [
+      # Only the bare-QEMU Looking Glass path uses this ring; the libvirt
+      # domain below backs its framebuffer with ivshmem-plain, so nothing
+      # currently consumes it (see ./windows-vm.md, guest-side setup).
       kvmfr
     ];
 
@@ -291,6 +294,13 @@ in
             <tpm model='tpm-crb'>
               <backend type='emulator' version='2.0'/>
             </tpm>
+
+            <!-- qemu-guest-agent channel (agent is installed by the virtio-win
+                 guest tools): enables agent-mode shutdown and guest IP lookup -->
+            <channel type='unix'>
+              <source mode='bind'/>
+              <target type='virtio' name='org.qemu.guest_agent.0'/>
+            </channel>
 
             <!-- Looking Glass Shared Memory -->
             <shmem name='looking-glass'>

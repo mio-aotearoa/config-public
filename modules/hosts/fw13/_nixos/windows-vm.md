@@ -20,7 +20,7 @@ started automatically — you start it by hand with `virsh start Windows11`.
 | `/run/libvirt/nix-ovmf/edk2-x86_64-code.fd` | UEFI firmware code (OVMF) | NixOS `libvirtd-config.service` |
 | `/var/lib/libvirt/qemu/nvram/Windows11_VARS.fd` | UEFI variables, copied once from `edk2-i386-vars.fd` | libvirt on first start |
 | `/var/lib/libvirt/swtpm/<domain-uuid>/` | TPM 2.0 state for the guest | swtpm on first start |
-| `/dev/shm/looking-glass` | 64 MiB framebuffer ring (Looking Glass) | QEMU on start |
+| `/dev/shm/looking-glass` | 64 MiB framebuffer ring (Looking Glass) | tmpfiles rule (0666, QEMU resizes it) |
 | `/dev/shm/scream-ivshmem` | 2 MiB audio ring (Scream) | tmpfiles rule / QEMU on start |
 
 The zvol is **not** managed by Nix and must exist before the VM can start. The
@@ -89,6 +89,10 @@ Because the ISO devices are decided with `builtins.pathExists` at eval time, you
 must **rebuild after adding or removing the files** for the CD-ROMs to appear or
 disappear. Both CD-ROMs are attached on the q35 **SATA** bus so Windows Setup
 can read them without any virtio driver loaded.
+
+Eval runs on the machine you invoke `nixos-rebuild` from, so build from the
+host itself: evaluating this flake elsewhere can't see these files and defines
+the domain without the CD-ROMs.
 
 ## 3. Build and switch
 
@@ -180,9 +184,14 @@ systemctl --user status scream-receiver
 
 ```bash
 sudo virsh start Windows11
-sudo virsh shutdown Windows11       # graceful, via qemu-guest-agent
+sudo virsh shutdown Windows11                # ACPI power button, Windows handles it
+sudo virsh shutdown --mode agent Windows11   # only after qemu-guest-agent is installed
 looking-glass-client
 ```
+
+The domain carries an `org.qemu.guest_agent.0` channel, so once
+`virtio-win-guest-tools.exe` has run in the guest the agent mode above and
+`virsh domifaddr Windows11 --source agent` both work.
 
 To have it start with the host (not enabled by default):
 
@@ -253,4 +262,4 @@ Microsoft keys, delete the varstore file, then switch to the secboot image.
 | `ovmfCode`, `ovmfVarsTemplate`, `nvramFile` | Firmware image, varstore template and where the persistent UEFI variables live. Point `ovmfCode` at `edk2-x86_64-secure-code.fd` (plus `<smm state='on'/>`) only after enrolling Secure Boot keys — see section 10. |
 | `<memory>` / `<currentMemory>` | Guest RAM (static; equal values mean no ballooning). |
 | `discard='unmap'` on the disk | TRIM pass-through to ZFS — keep it, otherwise the zvol only ever grows. |
-| `runAsRoot = true` | QEMU runs as root (needed for the block zvol and `/dev/kvmfr*`). Removing it requires ownership fixes for both. |
+| `runAsRoot = true` | QEMU runs as root, which is what lets it open the root-owned block zvol (and create the ivshmem rings in `/dev/shm` as the right user). Removing it requires giving the `qemu` user access to both. |
