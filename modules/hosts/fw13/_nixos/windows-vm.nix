@@ -156,6 +156,11 @@ in
     "f /dev/shm/looking-glass 0666 root kvm -"
     # Where libvirt keeps the domain's UEFI varstore.
     "d /var/lib/libvirt/qemu/nvram 0755 root root -"
+    # NixOS copies libvirt's stock default NAT network into place but never
+    # autostarts it, and a domain whose NIC sits on 'default' refuses to
+    # start while that network is inactive ("network 'default' is not
+    # active"). libvirt's autostart is just this symlink.
+    "L+ /var/lib/libvirt/qemu/networks/autostart/default.xml - - - - ../default.xml"
   ];
 
   systemd.user.services.scream-receiver = lib.mkIf (config.microarch == "intel-ultra-xe") {

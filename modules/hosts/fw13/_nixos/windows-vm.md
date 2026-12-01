@@ -19,6 +19,7 @@ started automatically — you start it by hand with `virsh start Windows11`.
 | `/etc/libvirt/qemu/Windows11.xml` | the defined domain XML | `virsh define` on boot |
 | `/run/libvirt/nix-ovmf/edk2-x86_64-code.fd` | UEFI firmware code (OVMF) | NixOS `libvirtd-config.service` |
 | `/var/lib/libvirt/qemu/nvram/Windows11_VARS.fd` | UEFI variables, copied once from `edk2-i386-vars.fd` | libvirt on first start |
+| `/var/lib/libvirt/qemu/networks/autostart/default.xml` | makes the stock NAT network `default` start with libvirtd | tmpfiles rule |
 | `/var/lib/libvirt/swtpm/<domain-uuid>/` | TPM 2.0 state for the guest | swtpm on first start |
 | `/dev/shm/looking-glass` | 64 MiB framebuffer ring (Looking Glass) | tmpfiles rule (0666, QEMU resizes it) |
 | `/dev/shm/scream-ivshmem` | 2 MiB audio ring (Scream) | tmpfiles rule / QEMU on start |
@@ -137,6 +138,8 @@ ls -l /dev/shm/looking-glass /dev/shm/scream-ivshmem
 ## 5. Install Windows
 
 ```bash
+sudo virsh net-start default     # the guest NIC is on libvirt's NAT network;
+                                 # after a reboot the tmpfiles symlink autostarts it
 sudo virsh start Windows11
 virt-manager            # or: virt-viewer --connect qemu:///system Windows11
 ```
@@ -230,6 +233,7 @@ CD-ROM devices are then left out of the XML entirely.
 | `define-windows-vm` fails: "no Intel SR-IOV virtual function found" | The iGPU did not expose a VF. Check `cat /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs`; if it is `0`, the udev rule did not fire or the `xe` driver lacks SR-IOV support on your kernel. `dmesg \| grep -i iov` for hints. |
 | `virsh define` says the storage file cannot be accessed | The zvol is missing — see step 1. |
 | Setup: "This PC can't run Windows 11" / TPM missing | TPM device not up. `systemctl status libvirtd`, and confirm the domain XML has `<tpm model='tpm-crb'>` (a stale domain defined before this change needs `sudo systemctl restart define-windows-vm`). |
+| `virsh start` fails: "network 'default' is not active" | The guest NIC is on libvirt's NAT network and libvirt will not start a domain whose network is down. `sudo virsh net-start default`. NixOS ships `default.xml` but no autostart, which the tmpfiles rule above adds. |
 | `virsh start` fails with "Cannot access storage file '/run/libvirt/nix-ovmf/...'" | The domain was defined by an older version of the module that pointed at `OVMF_CODE.fd`, which does not exist on current nixpkgs. `sudo systemctl restart define-windows-vm`. |
 | Setup sees no disk | Load the `viostor` driver from the virtio-win CD (step 5). |
 | Setup never boots from the CD | Press a key at the boot prompt; or `sudo virsh start Windows11 --console` and press a key in the console. |
