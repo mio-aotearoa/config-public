@@ -145,10 +145,10 @@ Then:
 1. **Press a key when "Press any key to boot from CD or DVD" appears.** The
    Windows ISO is the first bootable device; without a keypress the firmware
    falls through to the (still empty) virtio disk.
-2. At the disk selection step the virtio disk is invisible, because Setup has no
-   `viostor` driver yet. Click **Load driver → Browse**, pick the virtio-win
-   CD-ROM and select `amd64/w11` (or `amd64/2k19` on older builds of the ISO).
-   The 1 TiB disk then appears.
+2. At the disk selection step the virtio disk is invisible because Setup has
+   no VirtIO SCSI driver yet. Click **Load driver → Browse**, pick the
+   virtio-win CD-ROM, and select `vioscsi/w11/amd64` (or `vioscsi/2k19/amd64`
+   on older builds of the ISO). The 1 TiB disk then appears.
 3. Install normally. If Setup complains about TPM 2.0 or Secure Boot, the
    swtpm-backed TPM device is not running — see Troubleshooting.
 
@@ -270,7 +270,7 @@ file after enrolling keys; it stores the Secure Boot keys for later boots.
 | --- | --- |
 | `cpuPinning` | `true` = 4 pinned vCPUs + topology + emulator pinning to E-cores; `false` = 4 unpinned vCPUs. |
 | `enableIvshmem` | Enables the Looking Glass and Scream shared-memory devices. It is temporarily `false` for the current QEMU/VFIO crash test; set it to `true` to restore them. |
-| `isoDir`, `windowsIso`, `virtioWinIso` | Install media paths; `attachWindowsIso` and `attachVirtioWinIso` control which CD-ROMs appear without impure filesystem checks. |
+| `isoDir`, `windowsIso`, `virtioWinIso` | Install media paths; `attachWindowsIso` and `attachVirtioWinIso` control which CD-ROMs appear without impure filesystem checks. Both are enabled for installation. |
 | `<shmem size='M'>64</shmem>` | Looking Glass framebuffer size. Its rule is width × height × 4 × 2 + 10 MiB rounded up to a power of two: 2560×1440 → 64, and 2880×1920 → 54 → 64. HDR needs double. Raise it and the guest's `looking-glass-host` size together, then restart the domain — and delete `/dev/shm/looking-glass` first, so QEMU rewrites it at the new size (the tmpfiles rule recreates it on the next boot). |
 | `ovmfCode`, `ovmfVarsTemplate`, `nvramFile` | Secure firmware image, varstore template and persistent UEFI variables. Enroll factory default keys in UEFI setup before booting the installer — see section 10. |
 | `<memory>` / `<currentMemory>` | Guest RAM (static; equal values mean no ballooning). |

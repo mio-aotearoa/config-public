@@ -39,7 +39,7 @@ let
   windowsIso = "${isoDir}/win11.iso";
   virtioWinIso = "${isoDir}/virtio-win.iso";
   attachWindowsIso = true;
-  attachVirtioWinIso = false;
+  attachVirtioWinIso = true;
 
   # Both CD-ROMs sit on the q35 SATA controller on purpose: Windows Setup can
   # read them before any virtio driver is loaded, which is what makes it
