@@ -24,9 +24,9 @@ started automatically — you start it by hand with `virsh start Windows11`.
 | `/dev/shm/looking-glass` | 64 MiB framebuffer ring (Looking Glass) | tmpfiles rule (0666, QEMU resizes it) |
 | `/dev/shm/scream-ivshmem` | 2 MiB audio ring (Scream) | tmpfiles rule / QEMU on start |
 
-The zvol is **not** managed by Nix and must exist before the VM can start. The
-two `.iso` files are optional: the domain XML is built at eval time, and a
-CD-ROM device is only emitted when its ISO actually exists.
+The zvol is **not** managed by Nix and must exist before the VM can start.
+ISO attachment is controlled by pure boolean settings in `windows-vm.nix`,
+so flake evaluation does not inspect `/var/lib/libvirt/images`.
 
 ## 1. Create the guest disk (ZFS zvol)
 
@@ -88,14 +88,10 @@ The filenames must match exactly (`win11.iso`, `virtio-win.iso`); they are
 hardcoded as `windowsIso` / `virtioWinIso` in `windows-vm.nix`. Rename in the
 module instead if you prefer different names.
 
-Because the ISO devices are decided with `builtins.pathExists` at eval time, you
-must **rebuild after adding or removing the files** for the CD-ROMs to appear or
-disappear. Both CD-ROMs are attached on the q35 **SATA** bus so Windows Setup
-can read them without any virtio driver loaded.
-
-Eval runs on the machine you invoke `nixos-rebuild` from, so build from the
-host itself: evaluating this flake elsewhere can't see these files and defines
-the domain without the CD-ROMs.
+Set `attachWindowsIso` and `attachVirtioWinIso` in `windows-vm.nix` to control
+which media are declared, then rebuild and restart `define-windows-vm`. Keep a
+switch disabled if its ISO is not present when starting the VM. Both CD-ROMs
+use the q35 **SATA** bus so Windows Setup can read them without a virtio driver.
 
 ## 3. Build and switch
 
@@ -223,8 +219,8 @@ sudo virsh change-media Windows11 sdb --eject
 sudo virsh change-media Windows11 sdc --eject
 ```
 
-Or delete/rename the ISOs under `/var/lib/libvirt/images/` and rebuild: the
-CD-ROM devices are then left out of the XML entirely.
+To remove an ISO device, disable its corresponding `attach*Iso` setting and
+rebuild the domain definition.
 
 ## 9. Troubleshooting
 
@@ -237,7 +233,7 @@ CD-ROM devices are then left out of the XML entirely.
 | `virsh start` fails with "Cannot access storage file '/run/libvirt/nix-ovmf/...'" | The domain was defined by an older version of the module that pointed at `OVMF_CODE.fd`, which does not exist on current nixpkgs. `sudo systemctl restart define-windows-vm`. |
 | Setup sees no disk | Load the `viostor` driver from the virtio-win CD (step 5). |
 | Setup never boots from the CD | Press a key at the boot prompt; or `sudo virsh start Windows11 --console` and press a key in the console. |
-| ISO silently not attached | The XML is generated at eval time — rebuild after copying the file in. `sudo virsh dumpxml Windows11 \| grep cdrom` to confirm. |
+| ISO silently not attached | Enable the corresponding `attachWindowsIso` or `attachVirtioWinIso` setting and rebuild. Confirm with `sudo virsh dumpxml Windows11 \| grep cdrom`. |
 | Looking Glass: black screen / won't connect | Point the client at the ring libvirt created: `looking-glass-client -f /dev/shm/looking-glass` (created 0666 root:kvm by the tmpfiles rule, so no root needed). `looking-glass-host` must be running in the guest with a 64 MiB ivshmem device, and ring sizes are fixed at domain start — restart the VM after changing them. |
 | No audio from the guest | The `Scream` driver must be installed in the guest; on the host check `systemctl --user status scream-receiver` and `ls -l /dev/shm/scream-ivshmem`. If QEMU recreates the file with different permissions after a VM restart, restart the receiver (`systemctl --user restart scream-receiver`). |
 | Host feels sluggish with the VM running | 16 GiB static guest RAM (no ballooning) plus `zfs_arc_max_mib = 70000` in `_nixos/default.nix` is a lot of pinned memory. Lower the guest `<memory>`/`<currentMemory>`. |
@@ -279,7 +275,7 @@ Microsoft keys, delete the varstore file, then switch to the secboot image.
 | --- | --- |
 | `cpuPinning` | `true` = 4 pinned vCPUs + topology + emulator pinning to E-cores; `false` = 4 unpinned vCPUs. |
 | `enableIvshmem` | Enables the Looking Glass and Scream shared-memory devices. It is temporarily `false` for the current QEMU/VFIO crash test; set it to `true` to restore them. |
-| `isoDir`, `windowsIso`, `virtioWinIso` | Where the install media are looked for. |
+| `isoDir`, `windowsIso`, `virtioWinIso` | Install media paths; `attachWindowsIso` and `attachVirtioWinIso` control which CD-ROMs appear without impure filesystem checks. |
 | `<shmem size='M'>64</shmem>` | Looking Glass framebuffer size. Its rule is width × height × 4 × 2 + 10 MiB rounded up to a power of two: 2560×1440 → 64, and 2880×1920 → 54 → 64. HDR needs double. Raise it and the guest's `looking-glass-host` size together, then restart the domain — and delete `/dev/shm/looking-glass` first, so QEMU rewrites it at the new size (the tmpfiles rule recreates it on the next boot). |
 | `ovmfCode`, `ovmfVarsTemplate`, `nvramFile` | Firmware image, varstore template and where the persistent UEFI variables live. Point `ovmfCode` at `edk2-x86_64-secure-code.fd` (plus `<smm state='on'/>`) only after enrolling Secure Boot keys — see section 10. |
 | `<memory>` / `<currentMemory>` | Guest RAM (static; equal values mean no ballooning). |

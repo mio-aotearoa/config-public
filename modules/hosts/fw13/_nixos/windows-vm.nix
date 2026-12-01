@@ -34,21 +34,22 @@ let
   nvramFile = "/var/lib/libvirt/qemu/nvram/Windows11_VARS.fd";
 
   # =======================================================================
-  # Install media (optional). Drop the files below in place and rebuild:
-  # the XML is generated at eval time, so a missing file simply means the
-  # matching CD-ROM is left out. See ./windows-vm.md for how to get them.
+  # Install media. These pure config switches decide which CD-ROMs appear;
+  # they do not inspect the host filesystem during flake evaluation.
   # =======================================================================
   isoDir = "/var/lib/libvirt/images";
   windowsIso = "${isoDir}/win11.iso";
   virtioWinIso = "${isoDir}/virtio-win.iso";
+  attachWindowsIso = true;
+  attachVirtioWinIso = false;
 
   # Both CD-ROMs sit on the q35 SATA controller on purpose: Windows Setup can
   # read them before any virtio driver is loaded, which is what makes it
   # possible to install viostor from the virtio-win disc. Their target names
   # (sdb/sdc) must not collide with the virtio-scsi disk, which is sda.
   sataCdrom =
-    dev: iso:
-    lib.optionalString (builtins.pathExists iso) ''
+    enabled: dev: iso:
+    lib.optionalString enabled ''
       <disk type='file' device='cdrom'>
         <driver name='qemu' type='raw'/>
         <source file='${iso}'/>
@@ -275,8 +276,8 @@ in
             <controller type='scsi' index='0' model='virtio-scsi'/>
 
             <!-- Install media on SATA: readable by Windows Setup without a virtio driver -->
-            ${sataCdrom "sdb" windowsIso}
-            ${sataCdrom "sdc" virtioWinIso}
+            ${sataCdrom attachWindowsIso "sdb" windowsIso}
+            ${sataCdrom attachVirtioWinIso "sdc" virtioWinIso}
             
             <!-- Sparse ZVOL Disk with TRIM support (discard='unmap') -->
             <disk type='block' device='disk'>
