@@ -19,13 +19,11 @@ let
   # OVMF_CODE.fd in that directory on current nixpkgs, and a domain that points
   # at it fails to start ("Cannot access storage file").
   #
-  # Secure Boot stays off on purpose. edk2-i386-vars.fd is a blank varstore
-  # with the Microsoft keys *not* enrolled, so booting the secboot image
-  # (edk2-x86_64-secure-code.fd plus <smm state='on'/>) would reject the
-  # Windows install media with "Security Violation". Windows 11 is happy with
-  # just the emulated TPM below; see ./windows-vm.md to enrol keys first.
+  # Secure Boot uses the matching secure OVMF code image and SMM. The
+  # persistent varstore is retained; enroll the factory default keys in UEFI
+  # setup before booting the Windows installer (see ./windows-vm.md).
   ovmfDir = "/run/libvirt/nix-ovmf";
-  ovmfCode = "${ovmfDir}/edk2-x86_64-code.fd";
+  ovmfCode = "${ovmfDir}/edk2-x86_64-secure-code.fd";
   ovmfVarsTemplate = "${ovmfDir}/edk2-i386-vars.fd";
 
   # Persistent UEFI variables next to the rest of libvirt's state, so boot
@@ -229,12 +227,13 @@ in
           
           <os>
             <type arch='x86_64' machine='q35'>hvm</type>
-            <loader readonly='yes' type='pflash'>${ovmfCode}</loader>
+            <loader readonly='yes' secure='yes' type='pflash'>${ovmfCode}</loader>
             <nvram template='${ovmfVarsTemplate}'>${nvramFile}</nvram>
           </os>
           
           <features>
             <acpi/>
+            <smm state='on'/>
             <apic/>
             <hyperv mode='custom'>
               <relaxed state='on'/>

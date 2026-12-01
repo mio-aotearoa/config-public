@@ -241,33 +241,28 @@ rebuild the domain definition.
 
 ## 10. Firmware, NVRAM and Secure Boot
 
-The guest boots OVMF from `/run/libvirt/nix-ovmf/edk2-x86_64-code.fd`, the
-image named by QEMU's own firmware descriptor
+The guest boots Secure Boot capable OVMF from
+`/run/libvirt/nix-ovmf/edk2-x86_64-secure-code.fd`, the image named by QEMU's
+own firmware descriptor
 (`share/qemu/firmware/60-edk2-x86_64.json`). Many guides use `OVMF_CODE.fd`
 here; that filename does not exist in `/run/libvirt/nix-ovmf` on current
 nixpkgs, and a domain pointing at it fails to start.
 
-libvirt can also choose the firmware itself (`<os firmware='efi'>`), which is
-normally the recommended mechanism — but not here: it auto-selects the first
-matching descriptor, and `50-edk2-x86_64-secure.json` sorts before
-`60-edk2-x86_64.json`. The guest would silently get the Secure Boot image with
-no keys enrolled, i.e. exactly the failure described below. The explicit
-`loader`/`nvram` paths are deliberate.
+The explicit `loader` and `nvram` paths are deliberate so the domain uses the
+Secure Boot firmware image and persistent variable store.
 
 UEFI variables (boot order, firmware settings) live in
 `/var/lib/libvirt/qemu/nvram/Windows11_VARS.fd`, created on first start from
 the `edk2-i386-vars.fd` template. Deleting that file resets the guest firmware
 to defaults; the next start recreates it.
 
-**Secure Boot is off.** `edk2-i386-vars.fd` ships with no keys enrolled, so
-switching `ovmfCode` to `edk2-x86_64-secure-code.fd` and adding
-`<smm state='on'/>` to `<features>` makes the firmware reject Microsoft-signed
-install media with "Security Violation" until a PK/KEK/db is enrolled.
-Microsoft's requirement is UEFI with Secure Boot *capable*, not Secure Boot
-enabled, and TPM 2.0 is the hard requirement Setup checks, so this is the
-working default. To enable it anyway: boot once into the firmware setup
-(`sudo virsh start Windows11 --console`, press `Esc` at the splash), enrol the
-Microsoft keys, delete the varstore file, then switch to the secboot image.
+Secure Boot firmware is enabled in the VM definition with the secure OVMF
+image, `secure='yes'`, and SMM. The persistent NVRAM file is initially created
+without the Microsoft keys. Before booting the installer, open UEFI setup
+(press **Esc** during startup), go to **Device Manager → Secure Boot
+Configuration → Key Management**, and choose **Enroll All Factory Default
+Keys** (wording may vary). Save changes and reboot. Do not delete the NVRAM
+file after enrolling keys; it stores the Secure Boot keys for later boots.
 
 ## 11. Knobs in `windows-vm.nix`
 
@@ -277,7 +272,7 @@ Microsoft keys, delete the varstore file, then switch to the secboot image.
 | `enableIvshmem` | Enables the Looking Glass and Scream shared-memory devices. It is temporarily `false` for the current QEMU/VFIO crash test; set it to `true` to restore them. |
 | `isoDir`, `windowsIso`, `virtioWinIso` | Install media paths; `attachWindowsIso` and `attachVirtioWinIso` control which CD-ROMs appear without impure filesystem checks. |
 | `<shmem size='M'>64</shmem>` | Looking Glass framebuffer size. Its rule is width × height × 4 × 2 + 10 MiB rounded up to a power of two: 2560×1440 → 64, and 2880×1920 → 54 → 64. HDR needs double. Raise it and the guest's `looking-glass-host` size together, then restart the domain — and delete `/dev/shm/looking-glass` first, so QEMU rewrites it at the new size (the tmpfiles rule recreates it on the next boot). |
-| `ovmfCode`, `ovmfVarsTemplate`, `nvramFile` | Firmware image, varstore template and where the persistent UEFI variables live. Point `ovmfCode` at `edk2-x86_64-secure-code.fd` (plus `<smm state='on'/>`) only after enrolling Secure Boot keys — see section 10. |
+| `ovmfCode`, `ovmfVarsTemplate`, `nvramFile` | Secure firmware image, varstore template and persistent UEFI variables. Enroll factory default keys in UEFI setup before booting the installer — see section 10. |
 | `<memory>` / `<currentMemory>` | Guest RAM (static; equal values mean no ballooning). |
 | `discard='unmap'` on the disk | TRIM pass-through to ZFS — keep it, otherwise the zvol only ever grows. |
 | `kvmfr`, `static_size_mb` | Looking Glass's DMA transport. Inert as configured: the module is not in `boot.kernelModules`, so `/dev/kvmfr0` never exists and the domain uses `/dev/shm/looking-glass` (section 6.3). |
