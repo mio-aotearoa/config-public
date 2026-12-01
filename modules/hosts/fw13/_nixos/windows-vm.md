@@ -131,7 +131,7 @@ lspci -d 8086: -nn | grep -i -E 'vga|display'             # e.g. 00:02.1
 # IOMMU actually on
 dmesg | grep -i -E 'DMAR|IOMMU enabled'
 
-# shared-memory rings; these exist once the VM has started at least once
+# shared-memory rings (tmpfiles pre-creates them at boot, QEMU resizes on start)
 ls -l /dev/shm/looking-glass /dev/shm/scream-ivshmem
 ```
 
@@ -170,8 +170,8 @@ Looking Glass instead.
    looking-glass releases) and enable "start at login". Configure it for a
    64 MiB ivshmem device — the same number as `<shmem size='M'>64</shmem>` in
    the domain XML. Host side, the ring is the file `/dev/shm/looking-glass`,
-   which is what libvirt backs the device with, so the client needs no extra
-   arguments.
+   which is what libvirt backs the device with — point the client at it
+   explicitly, because Looking Glass B7 otherwise defaults to the kvmfr device.
 
    Looking Glass's own preferred transport is the `kvmfr` kernel module
    (it lets the client use the GPU's DMA engine instead of copying frames),
@@ -198,7 +198,7 @@ systemctl --user status scream-receiver
 sudo virsh start Windows11
 sudo virsh shutdown Windows11                # ACPI power button, Windows handles it
 sudo virsh shutdown --mode agent Windows11   # only after qemu-guest-agent is installed
-looking-glass-client
+looking-glass-client -f /dev/shm/looking-glass
 ```
 
 The domain carries an `org.qemu.guest_agent.0` channel, so once
@@ -232,7 +232,7 @@ CD-ROM devices are then left out of the XML entirely.
 | --- | --- |
 | `define-windows-vm` fails: "no Intel SR-IOV virtual function found" | The iGPU did not expose a VF. Check `cat /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs`; if it is `0`, the udev rule did not fire or the `xe` driver lacks SR-IOV support on your kernel. `dmesg \| grep -i iov` for hints. |
 | `virsh define` says the storage file cannot be accessed | The zvol is missing — see step 1. |
-| Setup: "This PC can't run Windows 11" / TPM missing | TPM device not up. `systemctl status libvirtd`, and confirm the domain XML has `<tpm model='tpm-crb'>` (a stale domain defined before this change needs `sudo systemctl restart define-windows-vm`). |
+| Setup: "This PC can't run Windows 11" / TPM missing | TPM device not up. `systemctl status libvirtd.socket` (the daemon is socket-activated, so `libvirtd.service` reads inactive between commands), and confirm the domain XML has `<tpm model='tpm-crb'>` (a stale domain defined before this change needs `sudo systemctl restart define-windows-vm`). |
 | `virsh start` fails: "network 'default' is not active" | The guest NIC is on libvirt's NAT network and libvirt will not start a domain whose network is down. `sudo virsh net-start default`. NixOS ships `default.xml` but no autostart, which the tmpfiles rule above adds. |
 | `virsh start` fails with "Cannot access storage file '/run/libvirt/nix-ovmf/...'" | The domain was defined by an older version of the module that pointed at `OVMF_CODE.fd`, which does not exist on current nixpkgs. `sudo systemctl restart define-windows-vm`. |
 | Setup sees no disk | Load the `viostor` driver from the virtio-win CD (step 5). |
