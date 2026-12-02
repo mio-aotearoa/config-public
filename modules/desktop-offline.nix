@@ -112,6 +112,7 @@
           nur.repos.mio.duckduckgo-browser
         ];
         homebrew.casks = [
+          "tor-browser"
           #"66HEX/frame/frame" # https://github.com/66HEX/frame
           #"duckduckgo"
           "sdformatter"
