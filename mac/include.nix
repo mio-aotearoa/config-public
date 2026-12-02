@@ -94,6 +94,7 @@ upper
       inputs.nur.overlays.default
     ];
   };
+  offloadPkg = pkg: pkg;
   publicFlakeLock = false;
   script = {
     upgrade = pkgs.writeShellScriptBin "upgrade" ''
