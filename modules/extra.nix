@@ -38,6 +38,7 @@ let
       qpdf # decrypt pdf
       pandoc
       esptool
+      internetarchive
     ]
     ++ lib.optional (
       inputs.mio.packages.${pkgs.stdenv.hostPlatform.system} ? forester
