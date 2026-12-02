@@ -9,6 +9,7 @@
       den.aspects.extra
       den.aspects.harmonia_lan_only_not_public_ip
       den.aspects.selector4nix
+      den.aspects.desktop-offline
     ];
   };
 }
