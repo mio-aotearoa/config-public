@@ -124,8 +124,6 @@
             "firefox-esr-140-bin-unwrapped-140.17.0esr"
           ]
           ++ map (pkg: pkg.name) [
-            electron_39
-            electron_41
             pnpm_10_29_2
             #jetbrains.idea-oss
             #  Ventoy uses binary blobs which can't be trusted to be free of malware or compliant to their licenses.
