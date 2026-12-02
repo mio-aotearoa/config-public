@@ -93,6 +93,12 @@
       den.aspects.offline-tools
       den.aspects.desktopextra2
     ];
+    os = { pkgs }: {
+
+      systemPackages_hardened = with pkgs; [
+        inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.ladybird_patched # ladybird
+      ];
+    };
     darwin =
       { inputs, pkgs, ... }@args:
       let
@@ -128,19 +134,17 @@
       with _include;
       {
         boot.supportedFilesystems = [
-          # "apfs"
+          "apfs"
         ]
         ++ lib.optionals (!(builtins.any (tag: tag == "rc") config.system.nixos.tags)) [
           # "bcachefs"
         ];
 
-        # https://search.nixos.org/packages
         systemPackages_hardened =
           with pkgs;
           [
             kelivo
             disktree
-            inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.ladybird_patched # ladybird
             #gnome-online-accounts-gtk
             #gnome-calendar
             #inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.bambu-studio-open

@@ -102,7 +102,10 @@ in
   # the host firewall. Without these, guests can send DHCP Discover packets
   # but receive no offer and fall back to a 169.254.x.x address.
   networking.firewall.interfaces.virbr0 = lib.mkIf (config.microarch == "intel-ultra-xe") {
-    allowedUDPPorts = [ 53 67 ];
+    allowedUDPPorts = [
+      53
+      67
+    ];
     allowedTCPPorts = [ 53 ];
   };
 
@@ -320,21 +323,19 @@ in
               <target type='virtio' name='org.qemu.guest_agent.0'/>
             </channel>
 
-            ${
-              lib.optionalString enableIvshmem ''
-                <!-- Looking Glass Shared Memory -->
-                <shmem name='looking-glass'>
-                  <model type='ivshmem-plain'/>
-                  <size unit='M'>64</size>
-                </shmem>
+            ${lib.optionalString enableIvshmem ''
+              <!-- Looking Glass Shared Memory -->
+              <shmem name='looking-glass'>
+                <model type='ivshmem-plain'/>
+                <size unit='M'>64</size>
+              </shmem>
 
-                <!-- Scream Audio Shared Memory -->
-                <shmem name='scream-ivshmem'>
-                  <model type='ivshmem-plain'/>
-                  <size unit='M'>2</size>
-                </shmem>
-              ''
-            }
+              <!-- Scream Audio Shared Memory -->
+              <shmem name='scream-ivshmem'>
+                <model type='ivshmem-plain'/>
+                <size unit='M'>2</size>
+              </shmem>
+            ''}
 
             <!-- Inputs -->
             <input type='tablet' bus='usb'/>
