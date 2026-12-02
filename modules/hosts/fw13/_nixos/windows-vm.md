@@ -160,8 +160,11 @@ Looking Glass instead.
 
 1. **Virtio drivers**: run `virtio-win-guest-tools.exe` from the virtio-win
    CD-ROM (installs viostor, netkvm, balloon, qemu-guest-agent, etc.).
-2. **Intel graphics driver** for the passed-through Xe3 VF — install the normal
-   Intel Arc/Iris driver package so the guest drives the real GPU.
+2. **Intel graphics driver** for the passed-through Xe3 VF — install the Intel
+   Arc graphics driver so the guest drives the real GPU. On 2026-12-02,
+   version `32.0.101.9175` was the current WHQL package; the fw13 guest was
+   reporting `32.0.101.9033`. Reboot after updating and confirm the GPU has no
+   warning icon in Device Manager before setting up Looking Glass.
 3. **Looking Glass host**: install `looking-glass-host` (from the
    looking-glass releases) and enable "start at login". Configure it for a
    64 MiB ivshmem device — the same number as `<shmem size='M'>64</shmem>` in
@@ -226,6 +229,7 @@ rebuild the domain definition.
 
 | Symptom | Cause / fix |
 | --- | --- |
+| Intel GPU shows Code 43 in Windows | First update the guest Intel Arc graphics driver (fw13 reported `32.0.101.9033`; `32.0.101.9175` was the current WHQL package on 2026-12-02), reboot, and check again. If it persists, check `msinfo32` → **Virtualization-based security**. If VBS is not enabled, test whether the VM's advertised Hyper-V enlightenments trigger the driver issue: temporarily remove the `<hyperv mode='custom'>...</hyperv>` block from the domain XML template, restart `define-windows-vm`, and reboot the guest. Restore the block if there is no improvement. The VM currently has VBS disabled; Intel has documented Code 43 reports with Intel GPU VFIO/SR-IOV passthrough. |
 | `define-windows-vm` fails: "no Intel SR-IOV virtual function found" | The iGPU did not expose a VF. Check `cat /sys/bus/pci/devices/0000:00:02.0/sriov_numvfs`; if it is `0`, the udev rule did not fire or the `xe` driver lacks SR-IOV support on your kernel. `dmesg \| grep -i iov` for hints. |
 | `virsh define` says the storage file cannot be accessed | The zvol is missing — see step 1. |
 | Setup: "This PC can't run Windows 11" / TPM missing | TPM device not up. `systemctl status libvirtd.socket` (the daemon is socket-activated, so `libvirtd.service` reads inactive between commands), and confirm the domain XML has `<tpm model='tpm-crb'>` (a stale domain defined before this change needs `sudo systemctl restart define-windows-vm`). |
