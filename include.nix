@@ -52,6 +52,7 @@ customize
   allowUnfreeNonSourcePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
+      "tabby-terminal"
       "flatlaf"
       "postgresql-jdbc"
       "com_kohlschutter_junixsocket_junixsocket-native-common"
