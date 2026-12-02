@@ -47,6 +47,10 @@ with _include;
 
   virtualisation.virtualbox.host.enable = true;
   virtualisation.virtualbox.host.enableExtensionPack = true;
+  # KVM backend (same as fw13): no out-of-tree vboxdrv modules are built, which
+  # also sidesteps the nixpkgs `boot.kernelPackages.virtualbox` eval break.
+  virtualisation.virtualbox.host.enableKvm = true;
+  virtualisation.virtualbox.host.addNetworkInterface = false;
 
   home-manager.sharedModules = [
     ../_homeManager/sleeping.nix

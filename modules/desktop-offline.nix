@@ -93,12 +93,14 @@
       den.aspects.offline-tools
       den.aspects.desktopextra2
     ];
-    os = { pkgs }: {
+    os =
+      { inputs, pkgs, ... }:
+      {
 
-      systemPackages_hardened = with pkgs; [
-        inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.ladybird_patched # ladybird
-      ];
-    };
+        systemPackages_hardened = with pkgs; [
+          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.ladybird_patched # ladybird
+        ];
+      };
     darwin =
       { inputs, pkgs, ... }@args:
       let
