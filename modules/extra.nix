@@ -212,7 +212,7 @@ in
             cursor-cli
           ]
           ++ lib.optionals config.mio_aria2 [
-            nur.repos.mio.aria2
+            nur.repos.mio.aria2_patched
             nur.repos.mio.aria2-wrapped
           ]
           ++ lib.optionals (!config.mio_aria2) [
