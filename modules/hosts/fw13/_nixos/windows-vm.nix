@@ -10,8 +10,6 @@ let
   # Temporarily disable both ivshmem devices while diagnosing the QEMU/VFIO
   # crash. Set this back to true to restore Looking Glass and Scream devices.
   enableIvshmem = false;
-  # Temporarily disable Hyper-V CPU enlightenments to diagnose Intel VF Code 43.
-  enableHypervEnlightenments = false;
 
   # =======================================================================
   # UEFI firmware.
@@ -248,24 +246,22 @@ in
             <acpi/>
             <smm state='on'/>
             <apic/>
-            ${lib.optionalString enableHypervEnlightenments ''
-              <hyperv mode='custom'>
-                <relaxed state='on'/>
-                <vapic state='on'/>
-                <spinlocks state='on' retries='8191'/>
-                <vpindex state='on'/>
-                <runtime state='on'/>
-                <synic state='on'/>
-                <stimer state='on'>
-                  <direct state='on'/>
-                </stimer>
-                <reset state='on'/>
-                <vendor_id state='on' value='1234567890ab'/>
-                <frequencies state='on'/>
-                <tlbflush state='on'/>
-                <ipi state='on'/>
-              </hyperv>
-            ''}
+            <hyperv mode='custom'>
+              <relaxed state='on'/>
+              <vapic state='on'/>
+              <spinlocks state='on' retries='8191'/>
+              <vpindex state='on'/>
+              <runtime state='on'/>
+              <synic state='on'/>
+              <stimer state='on'>
+                <direct state='on'/>
+              </stimer>
+              <reset state='on'/>
+              <vendor_id state='on' value='1234567890ab'/>
+              <frequencies state='on'/>
+              <tlbflush state='on'/>
+              <ipi state='on'/>
+            </hyperv>
             <kvm>
               <hidden state='on'/>
             </kvm>
