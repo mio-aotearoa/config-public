@@ -168,6 +168,30 @@ in
     # under Wayland (see ongoing-problems/vscode-kde-unfocus.md).
     window-rules = [
       {
+        description = "Open Bitwarden at a usable size";
+        match = {
+          window-class = {
+            value = "bitwarden";
+            type = "substring";
+          };
+          window-types = [ "normal" ];
+        };
+        apply = {
+          size = {
+            value = "1000,700";
+            apply = "initially";
+          };
+          maximizehoriz = {
+            value = false;
+            apply = "initially";
+          };
+          maximizevert = {
+            value = false;
+            apply = "initially";
+          };
+        };
+      }
+      {
         description = "Open all windows maximized by default";
         match = { };
         apply = {

@@ -92,9 +92,6 @@
         #security.lockKernelModules = true; # does this cause xbox controller not working?
 
         boot.kernel.sysctl = with lib; {
-          # Disable ftrace debugging
-          "kernel.ftrace_enabled" = mkDefault false;
-
           # Enable strict reverse path filtering (that is, do not attempt to route
           # packets that "obviously" do not belong to the iface's network; dropped
           # packets are logged as martians).

@@ -46,6 +46,8 @@ with _include;
 
   virtualisation.virtualbox.host.enable = true;
   virtualisation.virtualbox.host.enableExtensionPack = true;
+  virtualisation.virtualbox.host.enableKvm = true;
+  virtualisation.virtualbox.host.addNetworkInterface = false;
 
   home-manager.sharedModules = [
     ../_homeManager/sleeping.nix

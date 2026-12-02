@@ -2,6 +2,11 @@ name: "MacBuild"
 on:
   pull_request:
   push:
+
+concurrency:
+  group: macbuild-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tests:
     runs-on: macos-15
@@ -17,6 +22,7 @@ jobs:
         ls -la /Applications | grep -i "Xcode" || true
 
     - name: Reclaim Host Disk Space
+      timeout-minutes: 15
       run: |
         echo "=== TERMINATING CONFLICTING BACKGROUND SERVICES ==="
         sudo launchctl unload -w /System/Library/LaunchDaemons/com.apple.metadata.mds.plist || true
@@ -29,10 +35,9 @@ jobs:
         for xcode_app in /Applications/Xcode_*.app; do
           if [[ "${ACTIVE_XCODE_PATH}" != *"${xcode_app}"* ]]; then
             echo "Purging inactive installation: ${xcode_app}"
-            sudo rm -rf "${xcode_app}" &
+            sudo rm -rf "${xcode_app}"
           fi
         done
-        wait
 
         echo "=== ERADICATING ANDROID SDK AND COMPILER RUNTIMES ==="
         sudo rm -rf /Users/runner/Library/Android

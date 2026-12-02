@@ -7,6 +7,9 @@
 
 let
   cpuPinning = true;
+  # Temporarily disable both ivshmem devices while diagnosing the QEMU/VFIO
+  # crash. Set this back to true to restore Looking Glass and Scream devices.
+  enableIvshmem = false;
 
   # =======================================================================
   # UEFI firmware.
@@ -16,13 +19,11 @@ let
   # OVMF_CODE.fd in that directory on current nixpkgs, and a domain that points
   # at it fails to start ("Cannot access storage file").
   #
-  # Secure Boot stays off on purpose. edk2-i386-vars.fd is a blank varstore
-  # with the Microsoft keys *not* enrolled, so booting the secboot image
-  # (edk2-x86_64-secure-code.fd plus <smm state='on'/>) would reject the
-  # Windows install media with "Security Violation". Windows 11 is happy with
-  # just the emulated TPM below; see ./windows-vm.md to enrol keys first.
+  # Secure Boot uses the matching secure OVMF code image and SMM. The
+  # persistent varstore is retained; enroll the factory default keys in UEFI
+  # setup before booting the Windows installer (see ./windows-vm.md).
   ovmfDir = "/run/libvirt/nix-ovmf";
-  ovmfCode = "${ovmfDir}/edk2-x86_64-code.fd";
+  ovmfCode = "${ovmfDir}/edk2-x86_64-secure-code.fd";
   ovmfVarsTemplate = "${ovmfDir}/edk2-i386-vars.fd";
 
   # Persistent UEFI variables next to the rest of libvirt's state, so boot
@@ -31,21 +32,22 @@ let
   nvramFile = "/var/lib/libvirt/qemu/nvram/Windows11_VARS.fd";
 
   # =======================================================================
-  # Install media (optional). Drop the files below in place and rebuild:
-  # the XML is generated at eval time, so a missing file simply means the
-  # matching CD-ROM is left out. See ./windows-vm.md for how to get them.
+  # Install media. These pure config switches decide which CD-ROMs appear;
+  # they do not inspect the host filesystem during flake evaluation.
   # =======================================================================
   isoDir = "/var/lib/libvirt/images";
   windowsIso = "${isoDir}/win11.iso";
   virtioWinIso = "${isoDir}/virtio-win.iso";
+  attachWindowsIso = true;
+  attachVirtioWinIso = true;
 
   # Both CD-ROMs sit on the q35 SATA controller on purpose: Windows Setup can
   # read them before any virtio driver is loaded, which is what makes it
   # possible to install viostor from the virtio-win disc. Their target names
   # (sdb/sdc) must not collide with the virtio-scsi disk, which is sda.
   sataCdrom =
-    dev: iso:
-    lib.optionalString (builtins.pathExists iso) ''
+    enabled: dev: iso:
+    lib.optionalString enabled ''
       <disk type='file' device='cdrom'>
         <driver name='qemu' type='raw'/>
         <source file='${iso}'/>
@@ -96,6 +98,14 @@ in
   # freed space automatically back to your `razer` pool!
   # =======================================================================
 
+  # Permit only the libvirt bridge's local DHCP and DNS services through
+  # the host firewall. Without these, guests can send DHCP Discover packets
+  # but receive no offer and fall back to a 169.254.x.x address.
+  networking.firewall.interfaces.virbr0 = lib.mkIf (config.microarch == "intel-ultra-xe") {
+    allowedUDPPorts = [ 53 67 ];
+    allowedTCPPorts = [ 53 ];
+  };
+
   virtualisation.libvirtd = lib.mkIf (config.microarch == "intel-ultra-xe") {
     enable = true;
     qemu = {
@@ -109,6 +119,7 @@ in
     with pkgs;
     lib.mkIf (config.microarch == "intel-ultra-xe") [
       virt-manager
+      virt-viewer
       looking-glass-client
       scream # Audio receiver for PipeWire
     ];
@@ -224,12 +235,13 @@ in
           
           <os>
             <type arch='x86_64' machine='q35'>hvm</type>
-            <loader readonly='yes' type='pflash'>${ovmfCode}</loader>
+            <loader readonly='yes' secure='yes' type='pflash'>${ovmfCode}</loader>
             <nvram template='${ovmfVarsTemplate}'>${nvramFile}</nvram>
           </os>
           
           <features>
             <acpi/>
+            <smm state='on'/>
             <apic/>
             <hyperv mode='custom'>
               <relaxed state='on'/>
@@ -271,8 +283,8 @@ in
             <controller type='scsi' index='0' model='virtio-scsi'/>
 
             <!-- Install media on SATA: readable by Windows Setup without a virtio driver -->
-            ${sataCdrom "sdb" windowsIso}
-            ${sataCdrom "sdc" virtioWinIso}
+            ${sataCdrom attachWindowsIso "sdb" windowsIso}
+            ${sataCdrom attachVirtioWinIso "sdc" virtioWinIso}
             
             <!-- Sparse ZVOL Disk with TRIM support (discard='unmap') -->
             <disk type='block' device='disk'>
@@ -308,17 +320,21 @@ in
               <target type='virtio' name='org.qemu.guest_agent.0'/>
             </channel>
 
-            <!-- Looking Glass Shared Memory -->
-            <shmem name='looking-glass'>
-              <model type='ivshmem-plain'/>
-              <size unit='M'>64</size>
-            </shmem>
+            ${
+              lib.optionalString enableIvshmem ''
+                <!-- Looking Glass Shared Memory -->
+                <shmem name='looking-glass'>
+                  <model type='ivshmem-plain'/>
+                  <size unit='M'>64</size>
+                </shmem>
 
-            <!-- Scream Audio Shared Memory -->
-            <shmem name='scream-ivshmem'>
-              <model type='ivshmem-plain'/>
-              <size unit='M'>2</size>
-            </shmem>
+                <!-- Scream Audio Shared Memory -->
+                <shmem name='scream-ivshmem'>
+                  <model type='ivshmem-plain'/>
+                  <size unit='M'>2</size>
+                </shmem>
+              ''
+            }
 
             <!-- Inputs -->
             <input type='tablet' bus='usb'/>
@@ -343,6 +359,12 @@ in
         -e "s/@VF_SLOT@/0x$3/" \
         -e "s/@VF_FUNCTION@/0x$4/" \
         "$template" > /run/windows-vm.xml
+
+      # Keep the UUID libvirt assigned on the first definition. Without it,
+      # redefining this named domain is rejected as a UUID/name conflict.
+      if uuid=$(${pkgs.libvirt}/bin/virsh domuuid Windows11 2>/dev/null); then
+        sed -i "/<name>Windows11<\\/name>/a\\          <uuid>$uuid</uuid>" /run/windows-vm.xml
+      fi
 
       ${pkgs.libvirt}/bin/virsh define /run/windows-vm.xml
       rm -f /run/windows-vm.xml
