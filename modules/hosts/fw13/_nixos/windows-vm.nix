@@ -246,22 +246,9 @@ in
             <acpi/>
             <smm state='on'/>
             <apic/>
-            <hyperv mode='custom'>
-              <relaxed state='on'/>
-              <vapic state='on'/>
-              <spinlocks state='on' retries='8191'/>
-              <vpindex state='on'/>
-              <runtime state='on'/>
-              <synic state='on'/>
-              <stimer state='on'>
-                <direct state='on'/>
-              </stimer>
-              <reset state='on'/>
-              <vendor_id state='on' value='1234567890ab'/>
-              <frequencies state='on'/>
-              <tlbflush state='on'/>
-              <ipi state='on'/>
-            </hyperv>
+            <!-- Pass through the Hyper-V enlightenments supported by KVM.
+                 A reported Intel SR-IOV Code 43 case was fixed by this mode. -->
+            <hyperv mode='passthrough'/>
             <kvm>
               <hidden state='on'/>
             </kvm>
