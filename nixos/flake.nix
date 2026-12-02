@@ -251,7 +251,6 @@
       #need binary cache#inputs.nixpkgs.follows = "nixpkgs";
       inputs.systems.follows = "systems";
       inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
     };
     nix-snapd = {
       # pin niche inputs to avoid bad people taking over.
@@ -271,9 +270,9 @@
     */
     nix-bwrapper = {
       # pin niche inputs to avoid bad people taking over.
-      url = "github:Naxdy/nix-bwrapper/d170b06fafc0703fff36ec422a64516594b39bd9";
+      url = "github:Naxdy/nix-bwrapper/6c36ea5c9f3a0088efd05d93194515a3ee665883";
       inputs.nixpkgs.follows = "nixpkgs";
-      #inputs.treefmt-nix.follows = "llm-agents/treefmt-nix";
+      inputs.treefmt-nix.follows = "treefmt-nix";
       #inputs.treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
       #inputs.nuschtosSearch.inputs.nixpkgs.follows = "nixpkgs";
       #inputs.nuschtosSearch.inputs.flake-utils.follows = "flake-utils";
