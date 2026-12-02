@@ -118,7 +118,7 @@
           #"66HEX/frame/frame" # https://github.com/66HEX/frame
           "duckduckgo"
           "sdformatter"
-          "graalvm-jdk"
+          #"graalvm-jdk"
           "plex"
           #"tabby"
         ];
