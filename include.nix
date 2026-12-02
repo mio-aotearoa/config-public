@@ -52,6 +52,7 @@ customize
   allowUnfreeNonSourcePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
+      "epic-games-launcher"
       "tabby-terminal"
       "flatlaf"
       "postgresql-jdbc"
