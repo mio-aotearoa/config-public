@@ -54,6 +54,7 @@ customize
     builtins.elem (lib.getName pkg) [
       "cutefish-reef"
       "gommon"
+      "humanizer"
       "epic-games-launcher"
       "tabby-terminal"
       "flatlaf"
