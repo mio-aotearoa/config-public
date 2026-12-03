@@ -54,6 +54,7 @@
   homebrew.onActivation.cleanup = "uninstall"; # why do you put my other apps into trash bin...
   homebrew.taps = [ "xpipe-io/tap" ];
   homebrew.casks = [
+    "openmtp"
     #"background-music"
     #"xquartz"
     "switchresx"
