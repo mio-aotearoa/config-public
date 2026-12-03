@@ -296,7 +296,7 @@ customize
         "aspnetcore-runtime"
         "vlc-bin-intel64"
       ];
-      allowed_toLower = lib.toLower allowed;
+      allowed_toLower = map lib.toLower allowed;
     in
     pkg:
     allowUnfreeNonSourcePredicate pkg
