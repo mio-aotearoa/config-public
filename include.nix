@@ -301,7 +301,7 @@ customize
     pkg:
     allowUnfreeNonSourcePredicate pkg
     || builtins.elem (lib.toLower (lib.getName pkg)) allowed_toLower
-    || builtins.elem (lib.getName pkg) allowed
+    || lib.any (x: lib.hasPrefix x (lib.toLower (lib.getName pkg))) allowed_toLower
     || lib.all (p: p.isSource || p == lib.sourceTypes.binaryBytecode) (
       lib.toList pkg.meta.sourceProvenance
     )
