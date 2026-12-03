@@ -22,6 +22,7 @@
         systemPackages_hardened = with pkgs; [
           evince
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.serein
+          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.nectarlink
           progs.inkscape
           cyberchef
           comaps
