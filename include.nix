@@ -53,6 +53,7 @@ customize
     pkg:
     builtins.elem (lib.getName pkg) [
       "cutefish-reef"
+      "epic-games-launcher"
       "tabby-terminal"
       "flatlaf"
       "postgresql-jdbc"
