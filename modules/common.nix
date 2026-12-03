@@ -825,6 +825,7 @@
           inputs.home-manager.darwinModules.home-manager
           #./lix.nix
           #inputs.stylix.darwinModules.stylix
+          inputs.nix-tarmac.darwinModules.default
         ];
 
         /*

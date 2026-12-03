@@ -119,6 +119,10 @@
       url = "github:brsvh/chinese-fonts-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-tarmac = {
+      url = "github:Mic92/nix-tarmac";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
