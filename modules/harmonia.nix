@@ -78,6 +78,8 @@ let
             priority = 50;
           };
 
+          # Recover a failed or stuck Harmonia launchd job:
+          # sudo launchctl bootout system/org.nixos.harmonia && sudo launchctl bootstrap system /Library/LaunchDaemons/org.nixos.harmonia.plist
           launchd.daemons.harmonia = {
             path = [
               config.nix.package
