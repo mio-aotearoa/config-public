@@ -194,12 +194,22 @@
                     name: input:
                     if input ? inputs && input.inputs ? nixpkgs && input.inputs.nixpkgs == inputs0.nixpkgs then
                       let
+                        outPath =
+                          if name == "nur" then
+                            toString (
+                              import ../nur-patched.nix {
+                                inherit pkgs;
+                                nur = input;
+                              }
+                            )
+                          else
+                            input.outPath;
                         inputs' = input.inputs // {
                           inherit nixpkgs;
                           self = patched-input;
                         };
-                        patched-input = (import "${input.outPath}/flake.nix").outputs inputs' // {
-                          outPath = input.outPath;
+                        patched-input = (import "${outPath}/flake.nix").outputs inputs' // {
+                          inherit outPath;
                           inputs = inputs';
                           inherit (input) sourceInfo;
                           _type = "flake";
