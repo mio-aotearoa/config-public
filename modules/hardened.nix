@@ -52,7 +52,9 @@
           }
         );
         programs.wireshark.package = lib.mkDefault (hardenedPkg pkgs.wireshark-cli);
-        services.dbus.dbusPackage = lib.mkDefault (hardenedPkg pkgs.dbus);
+        # D-Bus launches services for clients, so do not pass its children a
+        # Scudo preload intended only for individually wrapped applications.
+        services.dbus.dbusPackage = lib.mkDefault pkgs.dbus;
         hardware.bluetooth.package = lib.mkDefault (hardenedPkg pkgs.bluez);
         services.power-profiles-daemon.package = lib.mkDefault (hardenedPkg pkgs.power-profiles-daemon);
         networking.wireless.iwd.package = lib.mkDefault (hardenedPkg pkgs.iwd);
