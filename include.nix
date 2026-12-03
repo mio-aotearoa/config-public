@@ -202,8 +202,6 @@ customize
         #"${inputs.mio}/by-name/di/discordchatexporter-desktop_patched/deps.json"
       ];
       allowed = [
-        "gommon"
-        "humanizer"
         "launchy"
         "proton-cachyos"
         "proton-ge-custom"
@@ -298,9 +296,11 @@ customize
         "aspnetcore-runtime"
         "vlc-bin-intel64"
       ];
+      allowed_toLower = lib.toLower allowed;
     in
     pkg:
     allowUnfreeNonSourcePredicate pkg
+    || builtins.elem (lib.toLower (lib.getName pkg)) allowed_toLower
     || builtins.elem (lib.getName pkg) allowed
     || lib.all (p: p.isSource || p == lib.sourceTypes.binaryBytecode) (
       lib.toList pkg.meta.sourceProvenance
