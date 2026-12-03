@@ -86,6 +86,11 @@ let
           default = false;
           description = "use hidpi";
         };
+        hardenedPkgDebug = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+          description = "Set HARDENED_BY on hardenedPkg launches for environment leak debugging.";
+        };
         systemPackages_hardened = lib.mkOption {
           type = lib.types.listOf lib.types.package;
           default = [ ];

@@ -480,7 +480,13 @@ let
               or (throw "scudo not supported on ${pkgs.stdenv.hostPlatform.system}");
         in
         "${pkgs.llvmPackages.compiler-rt}/lib/linux/libclang_rt.scudo_standalone-${systemPlatform}.so";
-      hardenedPkg = wrapPkg "hardened" ''--inherit-argv0 --set LD_PRELOAD "${allocator-scudo}"'';
+      hardenedPkg =
+        pkg:
+        let
+          debugEnabled = config.hardenedPkgDebug or true;
+          debugArgs = lib.optionalString debugEnabled ''--set HARDENED_BY "${pkg.name}"'';
+        in
+        wrapPkg "hardened" ''--inherit-argv0 --set LD_PRELOAD "${allocator-scudo}" ${debugArgs}'' pkg;
       hardestPkg = wrapPkg "hardest" ''--inherit-argv0 --set LD_PRELOAD "${allocator_graphene}"'';
       cleanPkg = wrapPkg "clean" "--inherit-argv0 --unset LD_PRELOAD";
       offloadPkg =
