@@ -53,8 +53,6 @@ customize
     pkg:
     builtins.elem (lib.getName pkg) [
       "cutefish-reef"
-      "gommon"
-      "humanizer"
       "epic-games-launcher"
       "tabby-terminal"
       "flatlaf"
@@ -204,6 +202,8 @@ customize
         #"${inputs.mio}/by-name/di/discordchatexporter-desktop_patched/deps.json"
       ];
       allowed = [
+        "gommon"
+        "humanizer"
         "launchy"
         "proton-cachyos"
         "proton-ge-custom"
