@@ -601,6 +601,7 @@
           Bitwarden = 1352778147;
           Amphetamine = 937984704;
           Meshtastic = 1586432531;
+          "Blackmagic Disk Speed Test" = 425264550;
         };
         environment.systemPackages = with pkgs; [
           nur.repos.mio.kiwix_patched
