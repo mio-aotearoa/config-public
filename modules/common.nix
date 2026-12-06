@@ -152,6 +152,9 @@
             ];
           };
         };
+        systemPackages_clean = [
+          inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.iets
+        ];
       };
     nixos =
       args@{

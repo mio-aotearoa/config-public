@@ -39,15 +39,15 @@
               "https://mio.cachix.org/"
               "https://mio-cache.cachix.org/"
               #"https://staging.cachix.org/"
-              #"https://nix-community.cachix.org"
-              #"https://cache.numtide.com" # https://github.com/numtide/llm-agents.nix
+              "https://nix-community.cachix.org"
+              "https://cache.numtide.com" # https://github.com/numtide/llm-agents.nix
             ];
             trusted-public-keys = [
               "mio.cachix.org-1:FlupyyLPURqwdRqtPT/LBWKsXY7JKsDkzZQo2K6LeMM="
               "mio-cache.cachix.org-1:ouuIJZ59HIflYjpLW6DRyMc1c+6r3kC/LHuqGUsWigg="
               #"staging.cachix.org-1:WX63nyFdVdWGn6n59pIYwkcH/AtjJGjvMQFKlI2z00w="
-              #"nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-              #"niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+              "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+              "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
             ];
           };
         };
