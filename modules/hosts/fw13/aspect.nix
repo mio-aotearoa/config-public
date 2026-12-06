@@ -4,6 +4,7 @@
     includes = [
       #den.aspects.rusty
       den.aspects.waydroid
+      den.aspects.games-extra
       den.aspects.miodroid
       den.aspects.common
       den.aspects.laptop
