@@ -23,6 +23,23 @@ let
         db_path = daemonCfg.dbPath;
         log_level = daemonCfg.logLevel;
       };
+
+      # nix-darwin may start these jobs before it has mounted /nix. Start
+      # /bin/sh first, then exec the store-backed process once /nix/store exists.
+      waitForNixStore =
+        programArgs:
+        [
+          "/bin/sh"
+          "-c"
+          ''
+            until [ -d /nix/store ]; do
+              /bin/sleep 1
+            done
+            exec "$@"
+          ''
+          "wait-for-nix-store"
+        ]
+        ++ programArgs;
     in
     {
       options.services.harmonia = {
@@ -96,7 +113,7 @@ let
 
             serviceConfig = {
               Label = "org.nixos.harmonia";
-              ProgramArguments = [ (lib.getExe cfg.package) ];
+              ProgramArguments = waitForNixStore [ (lib.getExe cfg.package) ];
 
               KeepAlive = true;
               RunAtLoad = true;
@@ -128,7 +145,7 @@ let
 
             serviceConfig = {
               Label = "org.nixos.harmonia-daemon";
-              ProgramArguments = [
+              ProgramArguments = waitForNixStore [
                 (lib.getExe' cfg.package "harmonia-daemon")
               ];
 
