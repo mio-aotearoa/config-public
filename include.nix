@@ -52,6 +52,7 @@ customize
   allowUnfreeNonSourcePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
+      "Gran-Turismo"
       "cutefish-reef"
       "epic-games-launcher"
       "skate3recomp-plus"
