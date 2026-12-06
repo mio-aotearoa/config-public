@@ -380,6 +380,9 @@
       url = "github:Mic92/nix-tarmac";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    iets = {
+      url = "github:numtide/iets";
+    };
   };
 
   outputs =
