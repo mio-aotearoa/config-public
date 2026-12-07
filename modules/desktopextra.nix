@@ -115,7 +115,7 @@
           lmstudio
           (lib.hiPrio lmstudio-bionic) # lms conflicting with lmstudio
           google-chrome # does antigravity only work with google-chrome?
-          code-cursor
+          #code-cursor
         ];
         systemPackages_clean = with pkgs; [
           # unfree:
@@ -284,7 +284,7 @@
           "native-access"
           "zoom"
           #"racket"
-          "cursor"
+          #"cursor"
           #"affinity"
           "microsoft-teams"
           "adobe-acrobat-reader"
