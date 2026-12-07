@@ -51,7 +51,7 @@
         networking = {
           # Configure network connections interactively with nmcli or nmtui.
           networkmanager.enable = true;
-          networkmanager.wifi.backend = lib.mkDefault "iwd";
+          networkmanager.wifi.backend = lib.mkDefault "wpa_supplicant"; # "iwd": 802.1x connections must have iwd provisioning file
           useNetworkd = true; # break infinite recursion
         };
         systemd.network.wait-online.enable = false;
