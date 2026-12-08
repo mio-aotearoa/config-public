@@ -399,7 +399,6 @@
             zip
             #nvd # https://discourse.nixos.org/t/nvd-simple-nix-nixos-version-diff-tool/12397/21
             uv
-            python3
             fd
             fzf
             file
@@ -446,6 +445,7 @@
         systemPackages_clean =
           with pkgs;
           [
+            python3
             nix-output-monitor
           ]
           ++ lib.optionals config.services.desktopManager.plasma6.enable (
