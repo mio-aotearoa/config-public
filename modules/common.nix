@@ -369,7 +369,11 @@
           LC_TIME = lib.mkDefault "en_NZ.UTF-8";
         };
 
-        networking.firewall.allowedTCPPorts = [ 8080 ]; # temp file share with $ caddy file-server --browse --debug --listen :8080
+        networking.firewall.allowedTCPPorts = [
+          8080 # temp file share with $ caddy file-server --browse --debug --listen :8080
+          18081 # temp file
+          1234
+        ];
 
         # https://search.nixos.org/packages
         systemPackages_hardened =
