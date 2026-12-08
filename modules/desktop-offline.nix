@@ -99,6 +99,7 @@
 
         systemPackages_hardened = with pkgs; [
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.ladybird_patched # ladybird
+          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.mithka
         ];
       };
     darwin =
