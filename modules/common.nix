@@ -373,6 +373,7 @@
           8080 # temp file share with $ caddy file-server --browse --debug --listen :8080
           18081 # temp file
           1234
+          8383 # opensave
         ];
 
         # https://search.nixos.org/packages
