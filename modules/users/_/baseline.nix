@@ -38,7 +38,8 @@ in
     && (osConfig.documentation.man.enable or osConfig.documentation.man.cache.enable)
   );
   manual.json.enable = ifNoOS true osConfig.documentation.enable;
-  manual.html.enable = ifNoOS true osConfig.documentation.enable;
+  manual.html.enable =
+    !pkgs.stdenv.hostPlatform.isDarwin && (ifNoOS true osConfig.documentation.enable);
   programs.man.generateCaches = ifNoOS true (
     osConfig.documentation.enable
     && (osConfig.documentation.man.enable or osConfig.documentation.man.cache.enable)
