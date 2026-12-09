@@ -443,6 +443,7 @@
               spectacle
             ]
           )
+          ++ lib.optionals (!config.mio_aria2) [ aria2 ]
           ++ lib.optionals config.mio_aria2 [
             nur.repos.mio.aria2_patched
             nur.repos.mio.aria2-wrapped
@@ -482,8 +483,7 @@
             script.switch
             script.boot
             script.upboot
-          ]
-          ++ lib.optionals (!config.mio_aria2) (map hardenedPkg [ aria2 ]);
+          ];
 
         programs.nano.package = lib.mkDefault (cleanPkg pkgs.nano);
         programs.nano.enable = true;
