@@ -10,9 +10,4 @@
     url = "https://github.com/NixOS/nixpkgs/pull/487895.patch";
     hash = "sha256-q4vOJ2BcNa+K0uWvhzuFvmOV7eVyWnKvD/CY3cGh5XI=";
   })
-  (fetchpatch {
-    name = "disktree: skip test that fails on ZFS builders";
-    url = "https://github.com/NixOS/nixpkgs/pull/588472.patch";
-    hash = "sha256-vnfSH/MybFDjFocVA21W044EKlA/AO9KQQ7+YYvyVKw=";
-  })
 ]
