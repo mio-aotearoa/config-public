@@ -7,8 +7,8 @@
         hidpi = true;
         nixpkgs.overlays = [
           (final: prev: {
-            ghidra = wrapGdkScale prev.ghidra;
-            isabelle = wrapGdkScale prev.isabelle;
+            ghidra = wrapGdkScale pkgs'.ghidra;
+            isabelle = wrapGdkScale pkgs'.isabelle;
           })
         ];
         # https://github.com/AvaloniaUI/Avalonia/issues/9390#issuecomment-2382126451

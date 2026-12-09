@@ -288,11 +288,16 @@ let
           };
         });
 
-      pkgs' = import inputs.nixpkgs {
+      pkgs-simple = import inputs.nixpkgs {
         config = osConfig.nixpkgs.config // {
           cudaSupport = false;
           rocmSupport = false;
         };
+        system = pkgs.stdenv.hostPlatform.system;
+        overlays = [ inputs.nur.overlays.default ];
+      };
+      pkgs' = import inputs.nixpkgs {
+        config = osConfig.nixpkgs.config;
         system = pkgs.stdenv.hostPlatform.system;
         overlays = [ inputs.nur.overlays.default ];
       };

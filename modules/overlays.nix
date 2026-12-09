@@ -58,15 +58,15 @@
             }
             // lib.optionalAttrs cudaOrRocmSupport {
               # build failed/depdendency build failed with cuda
-              inherit (pkgs')
+              inherit (pkgs-simple)
                 ffmpeg-full
                 krita
                 gimp
                 blender
                 jadx
                 ;
-              inherit (pkgs') freecad handbrake; # no binary cache with cuda and no binary cache with rocm
-              inherit (pkgs') firefox-esr firefox-esr-unwrapped;
+              inherit (pkgs-simple) freecad handbrake; # no binary cache with cuda and no binary cache with rocm
+              inherit (pkgs-simple) firefox-esr firefox-esr-unwrapped;
             }
           )
           inputs.chaotic.overlays.default
