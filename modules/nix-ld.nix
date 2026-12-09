@@ -147,7 +147,6 @@
             # https://github.com/acuteaura/universe/blob/14b1311a2669948b6290bce9a848cf636ef8f857/systems/_modules/base.nix#L42
             icu
             libgcc
-            libz
             stdenv.cc.cc.lib
             libxcb
             zlib
