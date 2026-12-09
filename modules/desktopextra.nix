@@ -49,7 +49,7 @@
           #hicolor-icon-theme
           koodo-reader
           # unfree:
-          jetbrains.gateway
+          jetbrains-gateway
           jetbrains-toolbox
           obsidian
           chatgpt
