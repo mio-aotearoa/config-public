@@ -49,6 +49,7 @@
                 android-translation-layer
                 stuntrally
                 diffoscope
+                mission-center
                 ;
               inherit (pkgs-pin3) ollama;
             }
