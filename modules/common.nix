@@ -450,6 +450,10 @@
         systemPackages_clean =
           with pkgs;
           [
+            ego
+            #  they might execute some binary that doesn't like the grapheneos malloc
+            progs.nodejs
+            progs.pnpm
             python3
             nix-output-monitor
             (lib.hiPrio config.nix.package)
@@ -479,13 +483,7 @@
             script.boot
             script.upboot
           ]
-          ++ lib.optionals (!config.mio_aria2) (map hardenedPkg [ aria2 ])
-          ++ (map cleanPkg [
-            ego
-            #  they might execute some binary that doesn't like the grapheneos malloc
-            progs.nodejs
-            progs.pnpm
-          ]);
+          ++ lib.optionals (!config.mio_aria2) (map hardenedPkg [ aria2 ]);
 
         programs.nano.package = lib.mkDefault (cleanPkg pkgs.nano);
         programs.nano.enable = true;
