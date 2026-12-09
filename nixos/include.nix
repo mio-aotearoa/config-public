@@ -489,6 +489,7 @@ let
         wrapPkg "hardened" ''--inherit-argv0 --set LD_PRELOAD "${allocator-scudo}" ${debugArgs}'' pkg;
       hardestPkg = wrapPkg "hardest" ''--inherit-argv0 --set LD_PRELOAD "${allocator_graphene}"'';
       cleanPkg = wrapPkg "clean" "--inherit-argv0 --unset LD_PRELOAD";
+      wrapGdkScale = wrapPkg "scale" "--inherit-argv0 --set GDK_SCALE 2";
       offloadPkg =
         pkg:
         if (!(osConfig.hardware.nvidia.enabled && osConfig.hardware.nvidia.prime.offload.enable)) then
