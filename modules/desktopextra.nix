@@ -111,14 +111,14 @@
           spotube
           # unfree:
           (lib.hiPrio pkgs.aseprite) # lib.hiPrio: a file colliding with libresprite
-          #davinci-resolve
-          lmstudio
-          (lib.hiPrio lmstudio-bionic) # lms conflicting with lmstudio
           google-chrome # does antigravity only work with google-chrome?
           #code-cursor
         ];
         systemPackages_clean = with pkgs; [
           # unfree:
+          #davinci-resolve
+          (lib.hiPrio lmstudio-bionic) # lms conflicting with lmstudio
+          lmstudio
           android-studio
           # DETAILS REMOVED
         ];
