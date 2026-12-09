@@ -95,7 +95,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # pin to avoid rebuild
-    mio-betterbird.url = "github:mio-aotearoa/nurpkgs/c5922d3199f29ff85c2543c6945de60ac0eb05b7";
+    mio-betterbird.url = "github:mio-aotearoa/nurpkgs/d6916c268f612d7fd307cac60da74fe99bed52b1";
     deploy-rs = {
       url = "github:serokell/deploy-rs";
       inputs.nixpkgs.follows = "nixpkgs";
