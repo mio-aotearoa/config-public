@@ -105,7 +105,7 @@
         services.timesyncd.enable = false;
         services.chrony = {
           enable = true;
-          enableNTS = true;
+          enableNTS = lib.mkDefault false; # enableNTS = true; # ONLY ENABLE THIS WHEN TIME IS ALREADY PRETTY CORRECT
           servers = [
             # https://github.com/GrapheneOS/infrastructure/blob/dff07fbb3dc4aecaf4f57c42277627bd6b4fbf2e/etc/chrony.conf#L1-L6
             "time.cloudflare.com"
