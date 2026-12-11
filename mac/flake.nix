@@ -63,7 +63,7 @@
     #  inputs.nixpkgs-stable.follows = "nixpkgs-stable";
     #};
     mac-app-util = {
-      url = "github:hraban/mac-app-util";
+      url = "github:hraban/mac-app-util/c89e887849ea84a2edb6891d430677a85e8465d4";
       inputs.nixpkgs.follows = "nixpkgs";
       #inputs.nixpkgs.follows = "nixpkgs-pin9";
       #inputs.nixpkgs.url = "github:NixOS/nixpkgs/b579d443b37c9c5373044201ea77604e37e748c8"; # a commit from nixpkgs-unstable
