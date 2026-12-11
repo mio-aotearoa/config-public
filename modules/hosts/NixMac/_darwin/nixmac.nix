@@ -55,7 +55,7 @@
     #nur.repos.mio.knockknock
   ];
 
-  homebrew.onActivation.cleanup = "uninstall"; # why do you put my other apps into trash bin...
+  #homebrew.onActivation.cleanup = "uninstall"; # why do you put my other apps into trash bin...
   homebrew.taps = [ "xpipe-io/tap" ];
   homebrew.casks = [
     "impactor"
