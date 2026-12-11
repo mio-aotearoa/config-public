@@ -128,6 +128,7 @@ in
             distrobox
             gcc
             nur.repos.mio.zfs-dedup
+            mesh-llm
           ];
         environment.systemPackages = with pkgs; [
           antigravity-cli
