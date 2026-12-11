@@ -7,7 +7,7 @@
 }:
 {
 
-  # THEY ARE CAUSING mas to STUCK EVERY TIME; so only check for newinstall then. WHY DO THEY GET REINSTALLED EVERYTIME DURING ACTIVATION
+  # THEY ARE CAUSING mas to STUCK EVERY TIME; so only check for firstinstall then. WHY DO THEY GET REINSTALLED EVERYTIME DURING ACTIVATION
   homebrew.masApps = {
     WeChat = 836500024;
     WhatsApp = 310633997;

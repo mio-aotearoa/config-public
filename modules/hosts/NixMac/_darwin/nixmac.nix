@@ -8,7 +8,7 @@
 }:
 {
   imports = [
-    #../../../../mac/newinstall.nix
+    #../../../../mac/firstinstall.nix
   ];
 
   networking.hostName = "NixMac";
