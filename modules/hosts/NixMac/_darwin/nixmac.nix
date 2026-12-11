@@ -92,11 +92,6 @@
     "zlib"
     "sqlite3"
   ];
-  homebrew.masApps = {
-    WeChat = 836500024;
-    WhatsApp = 310633997;
-    QQ = 451108668;
-  };
 
   # Used for backwards compatibility, please read the changelog before changing.
   # $ darwin-rebuild changelog

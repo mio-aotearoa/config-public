@@ -9,6 +9,10 @@
 
   # THEY ARE CAUSING mas to STUCK EVERY TIME; so only check for newinstall then. WHY DO THEY GET REINSTALLED EVERYTIME DURING ACTIVATION
   homebrew.masApps = {
+    WeChat = 836500024;
+    WhatsApp = 310633997;
+    QQ = 451108668;
+
     Saber = 1671523739;
     "Ice Cubes" = 6444915884;
     "Windows App" = 1295203466;
