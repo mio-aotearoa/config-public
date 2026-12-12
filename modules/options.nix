@@ -88,7 +88,7 @@ let
         };
         hardenedPkgDebug = lib.mkOption {
           type = lib.types.bool;
-          default = true;
+          default = false;
           description = "Set HARDENED_BY on hardenedPkg launches for environment leak debugging.";
         };
         systemPackages_hardened = lib.mkOption {
