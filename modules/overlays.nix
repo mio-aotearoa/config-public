@@ -103,7 +103,6 @@
               inherit (mio.patched)
                 vscodium
                 # starship
-                qbittorrent-enhanced
                 trayscale
                 nixtamal
                 comaps
