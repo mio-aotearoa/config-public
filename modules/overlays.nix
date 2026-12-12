@@ -104,7 +104,6 @@
                 vscodium
                 # starship
                 trayscale
-                nixtamal
                 comaps
                 evince
                 famistudio
