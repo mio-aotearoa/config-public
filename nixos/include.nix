@@ -488,8 +488,7 @@ let
       hardenedPkg =
         pkg:
         let
-          debugEnabled = config.hardenedPkgDebug or true;
-          debugArgs = lib.optionalString debugEnabled ''--set HARDENED_BY "${pkg.name}"'';
+          debugArgs = lib.optionalString config.hardenedPkgDebug ''--set HARDENED_BY "${pkg.name}"'';
         in
         wrapPkg "hardened" ''--inherit-argv0 --set LD_PRELOAD "${allocator-scudo}" ${debugArgs}'' pkg;
       hardestPkg = wrapPkg "hardest" ''--inherit-argv0 --set LD_PRELOAD "${allocator_graphene}"'';
