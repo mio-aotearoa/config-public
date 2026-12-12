@@ -101,6 +101,7 @@
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.ladybird_patched # ladybird
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.mithka
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.chartty
+          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.kanso-companionapp
         ];
       };
     darwin =
