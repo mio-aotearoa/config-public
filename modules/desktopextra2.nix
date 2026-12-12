@@ -1,6 +1,9 @@
 { den, ... }:
 {
   den.aspects.desktopextra2 = {
+    includes = [
+      den.aspects.desktopextra
+    ];
     description = "Snap + extra desktop apps and flatpaks on top of extra2";
     os =
       args@{
