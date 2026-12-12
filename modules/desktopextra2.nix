@@ -16,6 +16,7 @@
       {
         systemPackages_hardened = with pkgs; [
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.isabelle
+          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.twindesk
         ];
       };
     nixos =
