@@ -45,16 +45,7 @@ let
     ];
 
   # Extensions/settings shared by both editor profiles.
-  baseEditorExtensions =
-    with pkgs;
-    commonExtensions
-    ++ [
-      # sync better if we use from vscode-extensions. instead of nix-vscode-extensions.vscode-marketplace. : they require hardcoded vscode verion cannot new or old by even 1
-      # Copilot: The standalone `github.copilot` extension was deprecated and merged into
-      # `github.copilot-chat`, which now provides completions, next-edit suggestions, and chat.
-      # Installed from nixpkgs, so no Microsoft Marketplace access is needed.
-      vscode-extensions.github.copilot-chat
-    ];
+  baseEditorExtensions = with pkgs; commonExtensions;
 
   # These only work with Microsoft's VS Code build, not VSCodium.
   vscodeOnlyExtensions = with pkgs; [
