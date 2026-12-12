@@ -370,6 +370,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpak.follows = "nixpak";
       inputs.treefmt-nix.follows = "treefmt-nix";
+      inputs.flake-parts.follows = "flake-parts";
     };
     nix-framework-fingerprint-led-blink = {
       # pin niche inputs to avoid bad people taking over.
