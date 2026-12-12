@@ -19,7 +19,7 @@
       #(den.aspects.desktop-specialisation) # never use
       den.aspects.zswap
       den.aspects.rocm
-      den.aspects.scx
+      #den.aspects.scx
     ];
 
     provides.to-users =
