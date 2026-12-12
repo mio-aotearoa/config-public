@@ -56,7 +56,7 @@
             nur.repos.mio.pdf2pptx
             #herdr
             #git-repo
-            nur.repos.mio.pmbootstrap_git # pmbootstrap
+            pmbootstrap
             inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.lastbook_patched
             #clang
             baidupcs-go
