@@ -115,7 +115,7 @@
                 libreoffice
                 xpipe
                 ;
-              inherit (pkgs-pin9) blender;
+              inherit (pkgs-pin9) blender octaveFull;
             }
           )
         ];
