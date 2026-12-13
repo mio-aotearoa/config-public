@@ -45,9 +45,6 @@ let
       nix-vscode-extensions.vscode-marketplace.ms-vscode.cpptools # depended by platformio-vscode-ide # not available from nix-vscode-extensions on darwin
     ];
 
-  # Extensions/settings shared by both editor profiles.
-  baseEditorExtensions = with pkgs; commonExtensions;
-
   # These only work with Microsoft's VS Code build, not VSCodium.
   vscodeOnlyExtensions = with pkgs; [
     vscode-extensions.ms-vscode-remote.vscode-remote-extensionpack
@@ -270,7 +267,7 @@ in
     enable = lib.mkDefault false;
     profiles.default = {
       enableUpdateCheck = false;
-      extensions = baseEditorExtensions ++ vscodeOnlyExtensions;
+      extensions = commonExtensions ++ vscodeOnlyExtensions;
       userSettings = editorSettings;
     };
   };
@@ -281,7 +278,7 @@ in
     profiles.default = {
       enableUpdateCheck = false;
       # The Microsoft remote-development extensions only work in VS Code.
-      extensions = baseEditorExtensions;
+      extensions = commonExtensions;
       userSettings = editorSettings;
     };
   };
