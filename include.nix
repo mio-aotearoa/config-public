@@ -52,10 +52,8 @@ customize
   allowUnfreeNonSourcePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
-      "Gran-Turismo"
       "cutefish-reef"
       "epic-games-launcher"
-      "skate3recomp-plus"
       "tabby-terminal"
       "flatlaf"
       "postgresql-jdbc"
@@ -200,6 +198,7 @@ customize
         "${inputs.nixpkgs}/pkgs/by-name/pi/pinta/deps.json"
         "${inputs.nixpkgs}/pkgs/by-name/di/discordchatexporter-desktop/deps.json"
         "${inputs.nixpkgs}/pkgs/by-name/of/officecli/deps.json"
+        "${inputs.nixpkgs}/pkgs/by-name/da/dafny/deps.json"
         "${inputs.mio}/by-name/re/resortcompiled/translator-deps.json"
         # inputs.nur.legacyPackages."${pkgs.stdenv.hostPlatform.system}".repo-sources.mio
         #"${inputs.mio}/by-name/di/discordchatexporter-desktop_patched/deps.json"
