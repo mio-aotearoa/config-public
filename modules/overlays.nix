@@ -115,6 +115,7 @@
                 libreoffice
                 xpipe
                 ;
+              inherit (pkgs-pin9) blender;
             }
           )
         ];
