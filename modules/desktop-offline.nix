@@ -57,7 +57,6 @@
             #herdr
             #git-repo
             pmbootstrap
-            inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.lastbook_patched
             #clang
             baidupcs-go
             nix-init
@@ -78,6 +77,7 @@
             #fresh-editor
             #bat
             inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.pandora-box
+            dafny
           ]
           ++ lib.optional (
             inputs.mio.packages.${pkgs.stdenv.hostPlatform.system} ? sem-cli
@@ -149,6 +149,7 @@
         systemPackages_hardened =
           with pkgs;
           [
+            inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.lastbook_patched
             kelivo
             disktree
             #gnome-online-accounts-gtk
