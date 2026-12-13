@@ -28,7 +28,8 @@ let
       nix-vscode-extensions.vscode-marketplace.ms-vscode.hexeditor
       nix-vscode-extensions.vscode-marketplace.rooveterinaryinc.roo-cline
       # nix-vscode-extensions.vscode-marketplace. only:
-      nix-vscode-extensions.vscode-marketplace.openai.chatgpt
+      #nix-vscode-extensions.vscode-marketplace.openai.chatgpt
+      nix-vscode-extensions.vscode-marketplace.dafny-lang.ide-vscode
 
       (
         if pkgs.stdenv.hostPlatform.isAarch64 && pkgs.stdenv.hostPlatform.isDarwin then
