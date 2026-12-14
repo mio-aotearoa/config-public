@@ -53,7 +53,7 @@
     };
     darwin-emacs = {
       # pin to avoid frequent updates and building emacs
-      url = "github:nix-giant/nix-darwin-emacs/3c34cf8436db711ae4048245022d1ac6fa6c0622";
+      url = "github:nix-giant/nix-darwin-emacs/4cb54131e6782fb5f7f123907de3ada5b5eadde3";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
     };
