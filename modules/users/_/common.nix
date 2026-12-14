@@ -28,7 +28,8 @@ let
       nix-vscode-extensions.vscode-marketplace.ms-vscode.hexeditor
       nix-vscode-extensions.vscode-marketplace.rooveterinaryinc.roo-cline
       # nix-vscode-extensions.vscode-marketplace. only:
-      nix-vscode-extensions.vscode-marketplace.openai.chatgpt
+      #nix-vscode-extensions.vscode-marketplace.openai.chatgpt
+      nix-vscode-extensions.vscode-marketplace.dafny-lang.ide-vscode
 
       (
         if pkgs.stdenv.hostPlatform.isAarch64 && pkgs.stdenv.hostPlatform.isDarwin then
@@ -43,9 +44,6 @@ let
       vscode-extensions.platformio.platformio-vscode-ide
       nix-vscode-extensions.vscode-marketplace.ms-vscode.cpptools # depended by platformio-vscode-ide # not available from nix-vscode-extensions on darwin
     ];
-
-  # Extensions/settings shared by both editor profiles.
-  baseEditorExtensions = with pkgs; commonExtensions;
 
   # These only work with Microsoft's VS Code build, not VSCodium.
   vscodeOnlyExtensions = with pkgs; [
@@ -269,7 +267,7 @@ in
     enable = lib.mkDefault false;
     profiles.default = {
       enableUpdateCheck = false;
-      extensions = baseEditorExtensions ++ vscodeOnlyExtensions;
+      extensions = commonExtensions ++ vscodeOnlyExtensions;
       userSettings = editorSettings;
     };
   };
@@ -280,7 +278,7 @@ in
     profiles.default = {
       enableUpdateCheck = false;
       # The Microsoft remote-development extensions only work in VS Code.
-      extensions = baseEditorExtensions;
+      extensions = commonExtensions;
       userSettings = editorSettings;
     };
   };

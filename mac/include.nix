@@ -12,7 +12,7 @@ with upper;
 upper
 // rec {
   progs = upper.progs // {
-    emacs = pkgs-pin6.emacs-31;
+    emacs = pkgs.emacs-31;
   };
   pkgs-stable = import inputs.nixpkgs-stable {
     config = config.nixpkgs.config;

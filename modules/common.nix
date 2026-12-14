@@ -134,10 +134,7 @@
           ];
 
         nix = {
-          package = lib.mkDefault (
-            # is latest nix broken on darwin?
-            if pkgs.stdenv.hostPlatform.isDarwin then pkgs-pin4.nix else pkgs.nixVersions.latest
-          );
+          package = lib.mkDefault pkgs.nixVersions.latest;
           settings = {
             sandbox = if pkgs.stdenv.hostPlatform.isDarwin then "relaxed" else true;
             auto-optimise-store = true;
