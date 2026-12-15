@@ -458,11 +458,6 @@
                   hash = "sha256-QAnG7lVV3zwpHyraSwGVOKK62gxGvECvKSXSKpdpw5w=";
                 })
               */
-              (fetchpatch {
-                name = "nixos/bash: Reset title bar only for interactive shells";
-                url = "https://github.com/NixOS/nixpkgs/pull/521688.patch";
-                hash = "sha256-sD9sjD+GVoAjMe6gQjJ18Z4pYvWi2xjTdukaQBSm/Ao=";
-              })
               # https://github.com/NixOS/nixpkgs/issues/442117
               (fetchpatch {
                 name = "Add deny fprintd PAM auth for su/sudo without tty";
