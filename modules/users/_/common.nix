@@ -56,6 +56,7 @@ let
   ];
 
   editorSettings = {
+    "dafny.cliPath" = lib.getExe pkgs.dafny;
     "update.showReleaseNotes" = false;
     "git.enableSmartCommit" = true;
     "git.confirmSync" = false;
