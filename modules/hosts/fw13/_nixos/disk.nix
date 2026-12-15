@@ -11,7 +11,7 @@
           type = "gpt";
           partitions = {
             ESP = {
-              size = "2G";
+              size = "2000M";
               type = "EF00";
               priority = 1;
               content = {
