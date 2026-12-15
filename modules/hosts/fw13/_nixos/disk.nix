@@ -10,9 +10,8 @@
         content = {
           type = "gpt";
           partitions = {
-            # use the first letter to specify order
             ESP = {
-              size = "768M";
+              size = "2G";
               type = "EF00";
               content = {
                 type = "filesystem";
@@ -21,15 +20,6 @@
                 mountOptions = [ "umask=0077" ];
               };
             };
-            # later adjusted size with parted and zpool online -e
-            aZfs = {
-              size = "768G";
-              content = {
-                type = "zfs";
-                pool = "razer";
-              };
-            };
-            # later moved location with gparted
             bSwap = {
               size = "192G";
               content = {
@@ -38,7 +28,13 @@
                 randomEncryption = true;
               };
             };
-            # DETAILS REMOVED
+            aZfs = {
+              size = "100%";
+              content = {
+                type = "zfs";
+                pool = "razer";
+              };
+            };
           };
         };
       };
