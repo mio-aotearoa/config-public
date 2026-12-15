@@ -13,6 +13,7 @@
             ESP = {
               size = "2G";
               type = "EF00";
+              priority = 1;
               content = {
                 type = "filesystem";
                 format = "vfat";
@@ -22,6 +23,7 @@
             };
             bSwap = {
               size = "256G";
+              priority = 2;
               content = {
                 type = "swap";
                 discardPolicy = "both"; # it is fine for our use cases to expose some information that might reduce security of encrypted swap
@@ -30,6 +32,7 @@
             };
             aZfs = {
               size = "100%";
+              priority = 3;
               content = {
                 type = "zfs";
                 pool = "razer";
