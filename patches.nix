@@ -5,11 +5,13 @@
     url = "https://github.com/NixOS/nixpkgs/pull/521688.patch";
     hash = "sha256-sD9sjD+GVoAjMe6gQjJ18Z4pYvWi2xjTdukaQBSm/Ao=";
   })
-  (fetchpatch {
-    name = "nixos/security/wrappers: avoid linux-headers in closure";
-    url = "https://github.com/NixOS/nixpkgs/pull/532581.patch";
-    hash = "sha256-Tf3Lz9iQGqVVkviGg3FF2UyNVig8vhcYrMG+tIT2zA0=";
-  })
+  /*
+    (fetchpatch {
+      name = "nixos/security/wrappers: avoid linux-headers in closure";
+      url = "https://github.com/NixOS/nixpkgs/pull/532581.patch";
+      hash = "sha256-Tf3Lz9iQGqVVkviGg3FF2UyNVig8vhcYrMG+tIT2zA0=";
+    })
+  */
   (fetchpatch {
     name = "grub-module-keep-booted-system-entry-option.patch";
     url = "https://github.com/NixOS/nixpkgs/pull/487895.patch";
