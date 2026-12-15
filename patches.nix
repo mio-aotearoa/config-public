@@ -10,4 +10,9 @@
     url = "https://github.com/NixOS/nixpkgs/pull/487895.patch";
     hash = "sha256-q4vOJ2BcNa+K0uWvhzuFvmOV7eVyWnKvD/CY3cGh5XI=";
   })
+  (fetchpatch {
+    name = "isabelle: 2025-2 -> 2026";
+    url = "https://github.com/NixOS/nixpkgs/pull/596822.diff";
+    hash = "sha256-K5JP4vQOghGyqdcsTxQVrv+X5iIWaEYwOVDmX0CIuVo=";
+  })
 ]
