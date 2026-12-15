@@ -21,7 +21,7 @@
               };
             };
             bSwap = {
-              size = "192G";
+              size = "256G";
               content = {
                 type = "swap";
                 discardPolicy = "both"; # it is fine for our use cases to expose some information that might reduce security of encrypted swap
