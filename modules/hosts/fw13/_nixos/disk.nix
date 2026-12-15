@@ -10,10 +10,10 @@
         content = {
           type = "gpt";
           partitions = {
-            # use the first letter to specify order
             ESP = {
-              size = "768M";
+              size = "2000M";
               type = "EF00";
+              priority = 1;
               content = {
                 type = "filesystem";
                 format = "vfat";
@@ -21,24 +21,23 @@
                 mountOptions = [ "umask=0077" ];
               };
             };
-            # later adjusted size with parted and zpool online -e
-            aZfs = {
-              size = "768G";
-              content = {
-                type = "zfs";
-                pool = "razer";
-              };
-            };
-            # later moved location with gparted
             bSwap = {
-              size = "192G";
+              size = "256G";
+              priority = 2;
               content = {
                 type = "swap";
                 discardPolicy = "both"; # it is fine for our use cases to expose some information that might reduce security of encrypted swap
                 randomEncryption = true;
               };
             };
-            # DETAILS REMOVED
+            aZfs = {
+              size = "100%";
+              priority = 3;
+              content = {
+                type = "zfs";
+                pool = "razer";
+              };
+            };
           };
         };
       };

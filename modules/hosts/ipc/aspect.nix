@@ -3,7 +3,7 @@
   den.aspects.ipc = {
     includes = [
       den.aspects.common
-      den.aspects.games-extra
+      #den.aspects.games-extra
       den.batteries.hostname
       den.aspects.persistent
       den.aspects.bios
