@@ -57,6 +57,7 @@ let
 
   editorSettings = {
     "dafny.cliPath" = "${lib.getBin pkgs.dafny}/bin/dafny";
+    "dafny.dotnetExecutablePath" = "${lib.getExe pkgs.dotnet-sdk}";
     "update.showReleaseNotes" = false;
     "git.enableSmartCommit" = true;
     "git.confirmSync" = false;
