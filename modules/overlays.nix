@@ -50,6 +50,7 @@
                 stuntrally
                 diffoscope
                 mission-center
+                disktree
                 ;
               inherit (pkgs-pin3) ollama;
             }
