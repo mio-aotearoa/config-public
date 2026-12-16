@@ -103,6 +103,7 @@
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.chartty
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.co2stats
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.kanso-companionapp
+          # DETAILS REMOVED
         ];
       };
     darwin =
