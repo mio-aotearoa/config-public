@@ -63,6 +63,9 @@ let
       agent-browser
       officecli
       nixpkgs-reviewFull
+      # unfree:
+      cursor-cli
+      grok-build
     ]
     ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       dsh
@@ -123,7 +126,6 @@ in
           with pkgs;
           commonCliClean { inherit pkgs inputs; }
           ++ [
-            cursor-cli
             #claude-code
             distrobox
             gcc
@@ -210,8 +212,6 @@ in
             #easyeda2kicad
             #interactive-html-bom
             inputs.exo.packages.${pkgs.stdenv.hostPlatform.system}.exo # inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.exo
-            # unfree:
-            cursor-cli
           ]
           ++ lib.optionals config.mio_aria2 [
             nur.repos.mio.aria2_patched
