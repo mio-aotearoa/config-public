@@ -12,7 +12,7 @@ with upper;
 upper
 // rec {
   progs = upper.progs // {
-    emacs = pkgs.emacs-31;
+    emacs = pkgs-pin8.emacs-31;
   };
   pkgs-stable = import inputs.nixpkgs-stable {
     config = config.nixpkgs.config;
@@ -66,6 +66,7 @@ upper
     config = config.nixpkgs.config;
     system = pkgs.stdenv.hostPlatform.system;
     overlays = [
+      inputs.darwin-emacs.overlays.emacs
     ];
   };
   pkgs-pin9 = import inputs.nixpkgs-pin9 {
