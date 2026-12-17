@@ -56,7 +56,7 @@ let
   ];
 
   editorSettings = {
-    "dafny.cliPath" = "${lib.getBin pkgs.dafny}/bin/dafny";
+    "dafny.cliPath" = "${lib.getBin pkgs.dafny}/bin/Dafny";
     "dafny.version" = "custom";
     "dafny.dotnetExecutablePath" = "${lib.getExe pkgs.dotnet-sdk}";
     "update.showReleaseNotes" = false;
