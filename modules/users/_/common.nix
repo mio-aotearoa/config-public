@@ -56,6 +56,7 @@ let
   ];
 
   editorSettings = {
+    "vsrocq.path" = "${lib.getBin pkgs.rocqPackages.vsrocq-language-server}/bin/vsrocqtop";
     "dafny.cliPath" = "${lib.getBin pkgs.dafny}/bin/Dafny";
     "dafny.version" = "custom";
     "dafny.dotnetExecutablePath" = "${lib.getExe pkgs.dotnet-sdk}";
