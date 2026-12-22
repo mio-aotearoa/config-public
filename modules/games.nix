@@ -1,6 +1,11 @@
 # THIS IS A STUB
 { den, ... }:
 {
+  den.aspects.games-extra2 = {
+    includes = [
+      den.aspects.games-extra
+    ];
+  };
   den.aspects.games-extra = {
     includes = [
       den.aspects.games

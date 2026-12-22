@@ -31,7 +31,7 @@
       den.aspects.desktop-specialisation-windose20
       den.aspects.zswap
       den.aspects.games
-      den.aspects.games-extra
+      den.aspects.games-extra2
       den.aspects.extra
       den.aspects.desktopextra
       den.aspects.desktop-offline
