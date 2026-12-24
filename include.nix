@@ -52,6 +52,7 @@ customize
   allowUnfreeNonSourcePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
+      "cura-appimage-tools-output"
       "cutefish-reef"
       "grok-build"
       "epic-games-launcher"
