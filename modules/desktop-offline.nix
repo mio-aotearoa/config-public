@@ -154,6 +154,7 @@
           [
             inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.lastbook_patched
             kelivo
+            cura-appimage
             disktree
             #gnome-online-accounts-gtk
             #gnome-calendar
