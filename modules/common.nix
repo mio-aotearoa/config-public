@@ -134,7 +134,7 @@
           ];
 
         nix = {
-          package = lib.mkDefault pkgs.nixVersions.latest;
+          #package = lib.mkDefault pkgs.nixVersions.latest;
           settings = {
             sandbox = if pkgs.stdenv.hostPlatform.isDarwin then "relaxed" else true;
             auto-optimise-store = true;

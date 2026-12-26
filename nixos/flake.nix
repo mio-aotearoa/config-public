@@ -379,8 +379,8 @@
     };
     nix-tarmac = {
       url = "github:Mic92/nix-tarmac";
-      #inputs.nixpkgs.follows = "nixpkgs";
-      inputs.nixpkgs.url = "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst";
+      inputs.nixpkgs.follows = "nixpkgs";
+      #inputs.nixpkgs.url = "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst";
     };
     iets = {
       url = "github:numtide/iets";
