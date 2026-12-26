@@ -73,6 +73,11 @@
               inherit (pkgs-simple) freecad handbrake; # no binary cache with cuda and no binary cache with rocm
               inherit (pkgs-simple) firefox-esr firefox-esr-unwrapped;
             }
+            // {
+              inherit (mio.patched)
+                handbrake
+                ;
+            }
           )
           inputs.chaotic.overlays.default
           inputs.mac-style-plymouth.overlays.default
