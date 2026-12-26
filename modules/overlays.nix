@@ -51,6 +51,7 @@
                 diffoscope
                 mission-center
                 disktree
+                handbrake
                 ;
               inherit (pkgs-pin3) ollama;
             }
