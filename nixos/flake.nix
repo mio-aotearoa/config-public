@@ -365,8 +365,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpak-apps = {
-      # pin niche inputs to avoid bad people taking over.
-      url = "github:Murkiness4095/nix-packages/234a994b89e6403f6fe96670ad19bb96828889db";
+      url = "github:Murkiness4095/nix-packages";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpak.follows = "nixpak";
       inputs.treefmt-nix.follows = "treefmt-nix";
