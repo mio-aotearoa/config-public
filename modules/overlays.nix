@@ -54,6 +54,7 @@
                 handbrake
                 prusa-slicer
                 mesh-llm
+                aseprite
                 ;
               inherit (pkgs-pin3) ollama;
             }
