@@ -197,7 +197,7 @@
           inputs.chaotic.nixosModules.zfs-impermanence-on-shutdown # inputs.nur.legacyPackages."${system}".repos.mio.modules.zfs-impermanence-on-shutdown
           inputs.mio.legacyPackages."${system}".modules.darling
           inputs.mio.legacyPackages."${system}".modules.wireguird
-          inputs.nix-tarmac.nixosModules.default
+          #inputs.nix-tarmac.nixosModules.default
         ];
 
         system.extraDependencies =
@@ -829,7 +829,7 @@
           inputs.home-manager.darwinModules.home-manager
           #./lix.nix
           #inputs.stylix.darwinModules.stylix
-          inputs.nix-tarmac.darwinModules.default
+          #inputs.nix-tarmac.darwinModules.default
         ];
 
         /*
