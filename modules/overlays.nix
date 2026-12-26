@@ -56,6 +56,7 @@
                 mesh-llm
                 aseprite
                 binwalk
+                interactive-html-bom
                 ;
               inherit (pkgs-pin3) ollama;
             }
