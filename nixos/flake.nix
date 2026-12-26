@@ -370,6 +370,7 @@
       inputs.nixpak.follows = "nixpak";
       inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.flake-parts.follows = "flake-parts";
+      inputs.denial.nixpkgs.follows = "nixpkgs-stable";
       inputs.denial.nixpkgsUnstable.follows = "nixpkgs-unstable";
     };
     nix-framework-fingerprint-led-blink = {
