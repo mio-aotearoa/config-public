@@ -55,6 +55,7 @@
                 prusa-slicer
                 mesh-llm
                 aseprite
+                binwalk
                 ;
               inherit (pkgs-pin3) ollama;
             }
