@@ -37,7 +37,7 @@
       #(den.aspects.genai) # too much time to compile
       den.aspects.devcommand
       #den.aspects.scx
-      den.aspects.emulated-arm
+      #den.aspects.emulated-arm
       den.aspects.harmonia_lan_only_not_public_ip
       #(den.aspects.rc)
     ];
