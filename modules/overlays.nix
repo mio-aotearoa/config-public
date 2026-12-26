@@ -52,6 +52,8 @@
                 mission-center
                 disktree
                 handbrake
+                prusa-slicer
+                mesh-llm
                 ;
               inherit (pkgs-pin3) ollama;
             }
