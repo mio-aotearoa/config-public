@@ -53,6 +53,7 @@
     xquartz
     xpipe
     #nur.repos.mio.knockknock
+    inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.kanso-companionapp
   ];
 
   #homebrew.onActivation.cleanup = "uninstall"; # why do you put my other apps into trash bin...
