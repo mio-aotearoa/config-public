@@ -53,7 +53,7 @@
             hol
             python314Packages.pdf2docx
             rustscan
-            nur.repos.mio.pdf2pptx
+            nur.repos.mio.pdf2pptx_patched
             #herdr
             #git-repo
             pmbootstrap
