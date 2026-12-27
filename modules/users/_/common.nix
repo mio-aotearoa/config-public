@@ -7,7 +7,7 @@
   ...
 }@args:
 let
-  vsrocq-language-server = inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.vsrocq-language-server_patched; #rocqPackages.vsrocq-language-server
+  vsrocq-language-server = inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.vsrocq-language-server_patched; #pkgs.rocqPackages.vsrocq-language-server
   commonExtensions =
     with pkgs;
     [
