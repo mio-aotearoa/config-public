@@ -58,7 +58,7 @@
                 binwalk
                 interactive-html-bom
                 ;
-              inherit (pkgs-pin3) ollama;
+              inherit (pkgs-pin2) libreoffice-qt-stable libreoffice-stable;
             }
             // lib.optionalAttrs prev.stdenv.hostPlatform.isAarch64 {
               inherit (pkgs-stable) atuin;
