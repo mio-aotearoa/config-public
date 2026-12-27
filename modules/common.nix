@@ -79,6 +79,15 @@
         isLix = isLixFor config;
       in
       {
+        imports = [
+          inputs.iets.nixosModules.default
+        ];
+        iets.classic.enable = true;
+        iets.classic.nix = pkgs.nixVersions.latest;
+        systemPackages_clean = [
+          inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.default
+        ];
+
         programs.fish.enable = true;
         programs.fish.useBabelfish = true;
 
@@ -148,9 +157,6 @@
             ];
           };
         };
-        systemPackages_clean = [
-          inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.default
-        ];
       };
     nixos =
       args@{
@@ -197,11 +203,7 @@
           inputs.mio.legacyPackages."${system}".modules.darling
           inputs.mio.legacyPackages."${system}".modules.wireguird
           #inputs.nix-tarmac.nixosModules.default
-          inputs.iets.nixosModules.default
         ];
-
-        iets.classic.enable = true;
-        iets.classic.nix = pkgs.nixVersions.latest;
 
         system.extraDependencies =
           (map (input: input.to.path or input.flake) (builtins.attrValues config.nix.registry))
@@ -834,8 +836,6 @@
           #inputs.stylix.darwinModules.stylix
           #inputs.nix-tarmac.darwinModules.default
         ];
-
-        nix.package = lib.mkDefault pkgs.nixVersions.latest;
 
         /*
           environment.systemPackages = [
