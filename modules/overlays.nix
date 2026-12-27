@@ -128,6 +128,7 @@
                 xpipe
                 prusa-slicer
                 nixd
+                photocraft
                 ;
               inherit (pkgs-pin9) blender octaveFull;
             }
