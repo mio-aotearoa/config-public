@@ -7,6 +7,7 @@
   ...
 }@args:
 let
+  vsrocq-language-server = inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.vsrocq-language-server_patched; #rocqPackages.vsrocq-language-server
   commonExtensions =
     with pkgs;
     [
@@ -55,7 +56,7 @@ let
   ];
 
   editorSettings = {
-    "vsrocq.path" = "${lib.getBin pkgs.rocqPackages.vsrocq-language-server}/bin/vsrocqtop";
+    "vsrocq.path" = "${lib.getBin vsrocq-language-server}/bin/vsrocqtop";
     "dafny.cliPath" = "${lib.getBin pkgs.dafny}/bin/Dafny";
     "dafny.version" = "custom";
     "dafny.dotnetExecutablePath" = "${lib.getExe pkgs.dotnet-sdk}";
@@ -261,7 +262,7 @@ in
           ghc
       */
       nixd
-      inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.vsrocq-language-server_patched #rocqPackages.vsrocq-language-server
+      vsrocq-language-server
     ];
 
   # VSCodium is the default editor. VSCode stays fully configured as a fallback
