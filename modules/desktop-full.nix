@@ -297,7 +297,7 @@
             #ytmdesktop # no: this one cannot block ad
             progs.zulip
             normcap
-            (if qtIsPreferred then libreoffice-qt-stable else libreoffice-stable)
+            #(if qtIsPreferred then libreoffice-qt-stable else libreoffice-stable)
             nextcloud-client
             inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.prospect-mail
             nur.repos.mio.icloud-mail
