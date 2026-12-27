@@ -126,6 +126,7 @@
                 freecad
                 libreoffice
                 xpipe
+                prusa-slicer
                 ;
               inherit (pkgs-pin9) blender octaveFull;
             }
