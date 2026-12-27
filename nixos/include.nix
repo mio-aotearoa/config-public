@@ -306,7 +306,7 @@ let
         let
           # env NIX_REMOTE=daemon -> workaround for https://github.com/NixOS/nixpkgs/issues/220990
           cmd = action: ''
-            sudo ${lib.optionalString config.config_swit_inhibit "${config.systemd.package}/bin/systemd-inhibit "}env NIX_REMOTE=daemon ${lib.getExe pkgs.nixos-rebuild-ng} ${action} --flake . --log-format internal-json ${lib.optionalString config.config_impure "--impure "}"$@" |& ${pkgs.nix-output-monitor}/bin/nom --json
+            sudo ${lib.optionalString config.config_swit_inhibit "${config.systemd.package}/bin/systemd-inhibit "}env NIX_REMOTE=daemon ${lib.getExe config.system.build.nixos-rebuild} ${action} --flake . --log-format internal-json ${lib.optionalString config.config_impure "--impure "}"$@" |& ${pkgs.nix-output-monitor}/bin/nom --json
           '';
           publicFlakeLock = false;
           upCmd = ''
