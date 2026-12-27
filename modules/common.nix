@@ -84,9 +84,6 @@
         ];
         iets.classic.enable = true;
         iets.classic.nix = pkgs.nixVersions.latest;
-        systemPackages_clean = [
-          inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.default
-        ];
 
         programs.fish.enable = true;
         programs.fish.useBabelfish = true;
