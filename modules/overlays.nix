@@ -129,6 +129,7 @@
                 prusa-slicer
                 nixd
                 photocraft
+                remmina
                 ;
               inherit (pkgs-pin9) blender octaveFull;
             }
