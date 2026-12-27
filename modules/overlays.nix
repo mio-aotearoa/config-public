@@ -127,6 +127,7 @@
                 libreoffice
                 xpipe
                 prusa-slicer
+                nixd
                 ;
               inherit (pkgs-pin9) blender octaveFull;
             }
