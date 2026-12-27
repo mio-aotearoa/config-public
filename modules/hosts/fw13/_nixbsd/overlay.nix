@@ -1257,6 +1257,9 @@ in
             "drm-kmod-firmware" =
               appendCflags "-Wno-unused-command-line-argument"
                 freebsdPrev."drm-kmod-firmware";
+            "iwlwifi-firmware" =
+              appendCflags "-Wno-unused-command-line-argument"
+                freebsdPrev."iwlwifi-firmware";
           }
         );
 

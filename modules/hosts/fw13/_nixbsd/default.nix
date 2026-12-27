@@ -36,7 +36,9 @@ in
       "hw.amdgpu.dc" = "1";
       "compat.linuxkpi.skb.mem_limit" = "1";
       "vfs.zfs.arc_max" = "${toString (70000 * 1024 * 1024)}";
+      "kern.module_path" = "${config.system.moduleEnvironment}/kernel";
     };
+    boot.extraModulePackages = [ pkgs.freebsd.iwlwifi-firmware ];
     nix.settings = {
       experimental-features = [
         "nix-command"
@@ -112,6 +114,69 @@ in
 
     # Networking & Services
     networking.dhcpcd.wait = "background";
+
+    # FreeBSD LinuxKPI drivers must load after the root filesystem is mounted.
+    init.services.load-kmods = {
+      description = "Load GPU, touchpad, thermal, and Wi-Fi kernel modules";
+      dependencies = [ "FILESYSTEMS" ];
+      before = [
+        "create-wlan0"
+        "dhcpcd"
+        "NETWORKING"
+      ];
+      startType = "oneshot";
+      path = [ pkgs.freebsd.kldload ];
+      startCommand = [
+        "${pkgs.runtimeShell}"
+        "-c"
+        ''
+          for m in amdgpu snd_hda iichid amdtemp acpi_video if_iwlwifi; do
+            kldload "$m" 2>/dev/null || true
+          done
+        ''
+      ];
+    };
+
+    init.services.create-wlan0 = {
+      description = "Create wlan0 on the Intel Wi-Fi device";
+      dependencies = [ "load-kmods" ];
+      before = [
+        "wpa-supplicant"
+        "dhcpcd"
+        "NETWORKING"
+      ];
+      startType = "oneshot";
+      path = [ pkgs.freebsd.ifconfig ];
+      startCommand = [
+        "${pkgs.runtimeShell}"
+        "-c"
+        "ifconfig wlan0 create wlandev iwlwifi0 2>/dev/null || true"
+      ];
+    };
+
+    init.services.wpa-supplicant = {
+      description = "Connect wlan0 to a Wi-Fi network";
+      dependencies = [ "create-wlan0" ];
+      before = [
+        "dhcpcd"
+        "NETWORKING"
+      ];
+      startType = "forking";
+      pidFile = "/run/wpa_supplicant_wlan0.pid";
+      startCommand = [
+        "${pkgs.freebsd.wpa_supplicant}/bin/wpa_supplicant"
+        "-B"
+        "-D"
+        "bsd"
+        "-P"
+        "/run/wpa_supplicant_wlan0.pid"
+        "-i"
+        "wlan0"
+        "-c"
+        "/persistent/etc/wpa_supplicant.conf"
+      ];
+    };
+
     services.sshd.enable = true;
     services.dbus.enable = true;
 
@@ -123,10 +188,14 @@ in
     };
 
     # Users
+    users.mutableUsers = false;
     users.users.root = {
       shell = pkgs.fish;
+      hashedPasswordFile = "/persistent/etc/pass-user-user";
     };
     users.users.user = {
+      hashedPasswordFile = "/persistent/etc/pass-user-user";
+      uid = 1001;
       isNormalUser = true;
       extraGroups = [
         "wheel"
