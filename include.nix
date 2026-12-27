@@ -398,7 +398,7 @@ customize
     ) cfg.environment.systemPackages;
   isLix = pkg: pkg != null && lib.hasPrefix "lix" (lib.getName pkg);
   isLixFor =
-    cfg: isLix (if (cfg.iets.classic.enable or null) then cfg.iets.classic.nix else cfg.nix.package);
+    cfg: isLix (if (cfg.iets.classic.enable or false) then cfg.iets.classic.nix else cfg.nix.package);
 
   # based on https://github.com/NixOS/nixpkgs/blob/d407951447dcd00442e97087bf374aad70c04cea/pkgs/top-level/unixtools.nix#L31-L70 singleBinary
   singleBinary =
