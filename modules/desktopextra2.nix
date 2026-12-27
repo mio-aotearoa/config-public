@@ -16,6 +16,8 @@
       {
         systemPackages_hardened = with pkgs; [
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.isabelle
+        ];
+        systemPackages_clean = with pkgs; [
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.twindesk
         ];
       };
