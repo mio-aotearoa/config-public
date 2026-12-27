@@ -19,6 +19,8 @@ in
   };
 
   config = {
+    system.stateVersion = "25.11";
+
     nixpkgs.hostPlatform = "x86_64-freebsd";
     nixpkgs.config.allowUnsupportedSystem = true;
     nixpkgs.overlays = [
@@ -34,6 +36,13 @@ in
       "hw.amdgpu.dc" = "1";
       "compat.linuxkpi.skb.mem_limit" = "1";
       "vfs.zfs.arc_max" = "${toString (70000 * 1024 * 1024)}";
+    };
+    nix.settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      trusted-users = [ "@wheel" ];
     };
 
     # ZFS Storage (reusing pool "razer" from Linux setup)
@@ -83,14 +92,6 @@ in
     services.zfs.trim.enable = true;
 
     # Framework Laptop 13 AMD Ryzen 7040 hardware drivers
-    boot.kernelModules = [
-      "amdgpu"
-      "snd_hda"
-      "iichid"
-      "amdtemp"
-      "acpi_video"
-    ];
-
     hardware.opengl = {
       enable = true;
       driSupport = true;
