@@ -456,7 +456,6 @@
             progs.pnpm
             python3
             nix-output-monitor
-            (lib.hiPrio config.nix.package)
           ]
           ++ lib.optionals config.services.desktopManager.plasma6.enable (
             with pkgs.kdePackages;
