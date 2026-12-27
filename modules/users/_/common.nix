@@ -3,7 +3,6 @@
   config,
   pkgs,
   lib,
-  with-zen-browser ? false,
   osConfig,
   ...
 }@args:
