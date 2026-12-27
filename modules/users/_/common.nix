@@ -262,7 +262,8 @@ in
           ghc
       */
       nixd
-      rocqPackages.vsrocq-language-server
+      vsrocq-language-server_patched
+      inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.vsrocq-language-server_patched #rocqPackages.vsrocq-language-server
     ];
 
   # VSCodium is the default editor. VSCode stays fully configured as a fallback
