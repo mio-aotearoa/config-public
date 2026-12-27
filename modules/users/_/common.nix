@@ -261,7 +261,6 @@ in
           ghc
       */
       nixd
-      vsrocq-language-server_patched
       inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.vsrocq-language-server_patched #rocqPackages.vsrocq-language-server
     ];
 
