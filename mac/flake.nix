@@ -173,7 +173,24 @@
                 self = nixpkgs;
               }
               // {
-                outPath = toString nixpkgs-drv;
+                inherit (nixpkgs-drv) outPath;
+                _type = "flake";
+              };
+            iets-drv = pkgs0.applyPatches {
+              name = "iets-patched";
+              src = inputs0.iets.outPath;
+              patches = pkgs0.callPackage ../iets-patches.nix { };
+            };
+            iets =
+              (import "${iets-drv}/flake.nix").outputs (
+                inputs0.ites.inputs
+                // {
+                  inherit nixpkgs;
+                  self = iets;
+                }
+              )
+              // {
+                inherit (iets-drv) outPath;
                 _type = "flake";
               };
           in
@@ -183,6 +200,7 @@
               config.allowDeprecatedx86_64Darwin = "force";
             };
             packages.nixpkgs-patched = nixpkgs;
+            packages.iets-patched = iets;
           };
 
         flake =
@@ -193,12 +211,13 @@
                 { config, pkgs, ... }:
                 let
                   nixpkgs = config.packages.nixpkgs-patched;
+                  iets = config.packages.iets-patched;
                   inputs-patched = builtins.mapAttrs (
                     name: input:
                     if input ? inputs && input.inputs ? nixpkgs && input.inputs.nixpkgs == inputs0.nixpkgs then
                       let
                         inputs' = input.inputs // {
-                          inherit nixpkgs;
+                          inherit nixpkgs iets;
                           self = patched-input;
                         };
                         patched-input = (import "${input.outPath}/flake.nix").outputs inputs' // {

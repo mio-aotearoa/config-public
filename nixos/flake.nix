@@ -497,8 +497,25 @@
               self = nixpkgs;
             }
             // {
-              outPath = toString nixpkgs-drv;
+              inherit (nixpkgs-drv) outPath;
               # for https://github.com/hercules-ci/flake-parts/blob/f7c1a2d347e4c52d5fb8d10cb4d94b5884e546fb/modules/perSystem.nix#L113
+              _type = "flake";
+            };
+          iets-drv = pkgs.applyPatches {
+            name = "iets-patched";
+            src = inputs.iets.outPath;
+            patches = pkgs.callPackage ../iets-patches.nix { };
+          };
+          iets =
+            (import "${iets-drv}/flake.nix").outputs (
+              inputs.ites.inputs
+              // {
+                inherit nixpkgs;
+                self = iets;
+              }
+            )
+            // {
+              inherit (iets-drv) outPath;
               _type = "flake";
             };
           nixos-avf-drv = applyPatches {
@@ -523,7 +540,7 @@
           inputs1 = inputs // {
             nixpkgs-unpatched = inputs.nixpkgs;
             nixpkgs-patched = nixpkgs;
-            inherit nixpkgs nixos-avf;
+            inherit nixpkgs nixos-avf iets;
           };
           inputs-patched = builtins.mapAttrs (
             name: input:
