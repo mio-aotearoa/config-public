@@ -67,8 +67,8 @@
       };
     */
     chaotic = {
-      #url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
-      url = "github:chaotic-cx/nyx/67359755c42ac613e66fde6678ae38dfbaada062";
+      url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+      #url = "github:chaotic-cx/nyx/67359755c42ac613e66fde6678ae38dfbaada062";
       #inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
