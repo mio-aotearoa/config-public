@@ -130,6 +130,7 @@
                 nixd
                 photocraft
                 remmina
+                inkscape-with-extensions
                 ;
               inherit (pkgs-pin9) blender octaveFull;
             }
