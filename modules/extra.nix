@@ -22,7 +22,6 @@ let
       )
       lynx
       nh
-      jadx
       cachix
       wrangler
       btop
@@ -100,6 +99,7 @@ in
               ;
           }
           ++ [
+            jadx
             wgcf
             fdroidcl
             (sbt.override { jre = progs.jre; })
