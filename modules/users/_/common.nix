@@ -268,7 +268,7 @@ in
 
   programs.vscode = {
     enable = lib.mkDefault true;
-    package = inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.vscode-oss_patched;
+    package = inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.vscode_patched;
     profiles.default = {
       enableUpdateCheck = false;
       extensions = commonExtensions ++ vscodeOnlyExtensions;
