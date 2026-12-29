@@ -212,25 +212,33 @@
                 let
                   nixpkgs = config.packages.nixpkgs-patched;
                   iets = config.packages.iets-patched;
-                  inputs-patched = builtins.mapAttrs (
-                    name: input:
-                    if input ? inputs && input.inputs ? nixpkgs && input.inputs.nixpkgs == inputs0.nixpkgs then
-                      let
-                        inputs' = input.inputs // {
-                          inherit nixpkgs iets;
-                          self = patched-input;
-                        };
-                        patched-input = (import "${input.outPath}/flake.nix").outputs inputs' // {
-                          outPath = input.outPath;
-                          inputs = inputs';
-                          inherit (input) sourceInfo;
-                          _type = "flake";
-                        };
-                      in
-                      patched-input
-                    else
-                      input
-                  ) inputs0;
+                  inputs-patched =
+                    builtins.mapAttrs
+                      (
+                        name: input:
+                        if input ? inputs && input.inputs ? nixpkgs && input.inputs.nixpkgs == inputs0.nixpkgs then
+                          let
+                            inputs' = input.inputs // {
+                              inherit nixpkgs;
+                              self = patched-input;
+                            };
+                            patched-input = (import "${input.outPath}/flake.nix").outputs inputs' // {
+                              outPath = input.outPath;
+                              inputs = inputs';
+                              inherit (input) sourceInfo;
+                              _type = "flake";
+                            };
+                          in
+                          patched-input
+                        else
+                          input
+                      )
+                      (
+                        inputs0
+                        // {
+                          inherit iets;
+                        }
+                      );
                   inherit (inputs-patched) darwin deploy-rs mio;
 
                   pkgs = import nixpkgs {
