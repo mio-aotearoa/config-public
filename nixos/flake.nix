@@ -508,7 +508,7 @@
           };
           iets =
             (import "${iets-drv}/flake.nix").outputs (
-              inputs.ites.inputs
+              inputs.iets.inputs
               // {
                 inherit nixpkgs;
                 self = iets;
