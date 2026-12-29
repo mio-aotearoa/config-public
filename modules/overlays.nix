@@ -57,6 +57,7 @@
                 aseprite
                 binwalk
                 interactive-html-bom
+                inkscape-with-extensions
                 ;
               inherit (pkgs-pin2) libreoffice-qt-stable libreoffice-stable;
             }
