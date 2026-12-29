@@ -153,6 +153,7 @@
           with pkgs;
           [
             inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.lastbook_patched
+            inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.meshchatx
             kelivo
             cura-appimage
             disktree
