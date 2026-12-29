@@ -266,10 +266,9 @@ in
       vsrocq-language-server
     ];
 
-  # VSCodium is the default editor. VSCode stays fully configured as a fallback
-  # for hosts that set `programs.vscode.enable = lib.mkForce true;`.
   programs.vscode = {
-    enable = lib.mkDefault false;
+    enable = lib.mkDefault true;
+    package = inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.vscode-oss_patched;
     profiles.default = {
       enableUpdateCheck = false;
       extensions = commonExtensions ++ vscodeOnlyExtensions;
@@ -278,8 +277,8 @@ in
   };
 
   programs.vscodium = {
-    enable = lib.mkDefault true;
-    #package = pkgs.vscodium;
+    enable = lib.mkDefault false;
+    #package = inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.vscodium_patched;
     profiles.default = {
       enableUpdateCheck = false;
       # The Microsoft remote-development extensions only work in VS Code.

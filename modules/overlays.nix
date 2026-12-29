@@ -41,7 +41,6 @@
             {
               inherit (mio) wireguird miodroid;
               inherit (mio.patched)
-                vscodium
                 grub2
                 # starship
                 sniffnet
@@ -114,7 +113,6 @@
             in
             {
               inherit (mio.patched)
-                vscodium
                 # starship
                 trayscale
                 comaps

@@ -265,12 +265,6 @@
               _module.args._include = _include;
             }
           )
-          (
-            { ... }:
-            {
-              programs.vscodium.package = progs.vscodium;
-            }
-          )
         ];
         home-manager.backupFileExtension = "hm-backup-${flakeShortRev}";
 
@@ -936,7 +930,7 @@
           # unfree:
           raycast
           #teams#doesn't work
-          vscodium
+          #vscodium
           #discord # discord wants auto update; it does not work with nix.
           #google-chrome # Out of date, because the updater (pkgs/by-name/go/google-chrome/update.sh) has stopped working, and there does not seem to be another way to get stable URLs to particular Chrome versions.
 
