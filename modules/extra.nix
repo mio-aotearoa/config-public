@@ -47,7 +47,7 @@ let
     with pkgs;
     [
       #(pkgs.lib.hiPrio elan)
-      inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.terminal-browser
+      #inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.terminal-browser
       lean4
       agda
       nur.repos.mio.nurl_patched
