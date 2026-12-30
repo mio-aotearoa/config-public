@@ -13,6 +13,8 @@
 
   networking.hostName = "NixMac";
 
+  nix.settings.auto-optimise-store = false;
+
   home-manager.users.user = (
     { ... }:
     {
