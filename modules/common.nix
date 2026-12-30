@@ -142,7 +142,7 @@
         nix = {
           settings = {
             sandbox = if pkgs.stdenv.hostPlatform.isDarwin then "relaxed" else true;
-            auto-optimise-store = true;
+            auto-optimise-store = lib.mkDefault true;
             #lint-url-literals = lib.mkIf (!isLix) "fatal";
             experimental-features = [
               "nix-command"
