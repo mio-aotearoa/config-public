@@ -260,15 +260,6 @@
       inputs.flake-parts.follows = "flake-parts";
       inputs.flake-compat.follows = "flake-compat";
     };
-    /*
-      claude-desktop = {
-        # pin slop to avoid many rebuilds
-        # https://github.com/aaddrick/claude-desktop-debian
-        url = "github:aaddrick/claude-desktop-debian/v3.2.2+claude1.32885.1";
-        inputs.nixpkgs.follows = "nixpkgs";
-        inputs.flake-parts.follows = "flake-parts";
-      };
-    */
     nix-bwrapper = {
       # pin niche inputs to avoid bad people taking over.
       url = "github:Naxdy/nix-bwrapper/6c36ea5c9f3a0088efd05d93194515a3ee665883";
