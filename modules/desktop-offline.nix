@@ -60,7 +60,7 @@
             #clang
             baidupcs-go
             nix-init
-            mediainfo
+            #mediainfo
             img2pdf
             vulnix
             #julia # https://github.com/NixOS/nixpkgs/issues/475534
@@ -165,7 +165,7 @@
             openshot-qt
             inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher
             mpv # https://gist.github.com/arch1t3cht/b5b9552633567fa7658deee5aec60453/
-            mediainfo-gui
+            #mediainfo-gui
             mkvtoolnix
             #haruna
             jan
