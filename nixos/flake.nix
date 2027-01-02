@@ -254,7 +254,6 @@
       inputs.flake-parts.follows = "flake-parts";
     };
     nix-snapd = {
-      # pin niche inputs to avoid bad people taking over.
       url = "github:nix-community/nix-snapd";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
