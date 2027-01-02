@@ -191,7 +191,7 @@
     };
     stable-diffusion-webui-nix = {
       # pin niche inputs to avoid bad people taking over.
-      url = "github:Janrupf/stable-diffusion-webui-nix/034b3e961f9c22a62e97b8c7f5d4698b318c23f8";
+      url = "github:Janrupf/stable-diffusion-webui-nix/96bd2c4397d71fe61b611174cbaa2b9ee639fd01";
       #url = "github:mio-aotearoa/stable-diffusion-webui-nix/patch-1";
       #inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
