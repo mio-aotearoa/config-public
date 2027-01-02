@@ -270,8 +270,7 @@
       #inputs.nuschtosSearch.inputs.flake-utils.follows = "flake-utils";
     };
     nixpak = {
-      # pin niche inputs to avoid bad people taking over.
-      url = "github:nixpak/nixpak/3b061c82f9ccb99973154ffced2391535da7b66b";
+      url = "github:nixpak/nixpak";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       inputs.hercules-ci-effects.follows = "hercules-ci-effects";
