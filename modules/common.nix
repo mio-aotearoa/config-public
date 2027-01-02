@@ -40,6 +40,8 @@
         systemd.services.nix-daemon.serviceConfig = lib.optionalAttrs config.nix_builder_nicer {
           Nice = lib.mkForce 15;
           IOSchedulingClass = lib.mkForce "idle";
+          CPUWeight = "idle";
+          IOWeight = 1;
         };
       };
   };
