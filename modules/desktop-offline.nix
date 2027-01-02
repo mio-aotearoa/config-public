@@ -51,6 +51,7 @@
           with pkgs;
           [
             hol
+            nix-top
             python314Packages.pdf2docx
             rustscan
             nur.repos.mio.pdf2pptx
