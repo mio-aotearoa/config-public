@@ -228,6 +228,8 @@
             #jetbrains.idea
             lightworks # maybe doesn't support wayland well # maybe consider https://github.com/kekkoudesu/lightworks-flatpak
             binaryninja-free
+            inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.life-115-bin-nixpak
+            inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.browser-115-bin-nixpak
           ]
           ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
             # unfree:
