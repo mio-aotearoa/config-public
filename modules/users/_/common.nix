@@ -49,7 +49,7 @@ let
   # These only work with Microsoft's VS Code build, not VSCodium.
   vscodeOnlyExtensions = with pkgs; [
     vscode-extensions.ms-vscode-remote.vscode-remote-extensionpack
-    vscode-extensions.ms-vscode-remote.remote-wsl
+    # vscode-extensions.ms-vscode-remote.remote-wsl
     vscode-extensions.ms-vscode-remote.remote-ssh
     vscode-extensions.ms-vscode-remote.remote-ssh-edit
     vscode-extensions.ms-vscode-remote.remote-containers
