@@ -324,7 +324,6 @@
               class = "chrome-www.icloud.com__find_-Default";
             })
             # unfree:
-            #nur.repos.mio.qq_bwrap
             #cider-2 # paid
             #parsec-bin
             sublime4-dev # sublime4 broken, need -dev # (callPackage ./sublime-text.nix { })
@@ -356,10 +355,10 @@
           ];
         environment.systemPackages = with pkgs; [
           # unfree:
-          #inputs.nixpak-apps.packages.${pkgs.stdenv.hostPlatform.system}.wechat
-          #inputs.nixpak-apps.packages.${pkgs.stdenv.hostPlatform.system}.qq
-          inputs.ryan4yin.nixosConfigurations.ai-niri.pkgs.nixpaks.wechat
-          inputs.ryan4yin.nixosConfigurations.ai-niri.pkgs.nixpaks.qq
+          inputs.nixpak-apps.packages.${pkgs.stdenv.hostPlatform.system}.wechat
+          inputs.nixpak-apps.packages.${pkgs.stdenv.hostPlatform.system}.qq
+          #inputs.ryan4yin.nixosConfigurations.ai-niri.pkgs.nixpaks.wechat
+          #inputs.ryan4yin.nixosConfigurations.ai-niri.pkgs.nixpaks.qq
         ];
         systemPackages_clean =
           with pkgs;
