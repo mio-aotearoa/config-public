@@ -46,7 +46,7 @@
           cryptsetup
           parted
           dmidecode
-          config.boot.kernelPackages.turbostat
+          #config.boot.kernelPackages.turbostat
         ];
 
         networking = {
