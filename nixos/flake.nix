@@ -323,8 +323,7 @@
       inputs.flake-parts.follows = "flake-parts";
     };
     nix-mineral = {
-      # pin niche inputs to avoid bad people taking over.
-      url = "github:cynicsketch/nix-mineral/4805cb37d5cbf588f1328e1889b06d89da391ae9";
+      url = "github:nix-community/nix-mineral";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-compat.follows = "flake-compat";
       inputs.flake-parts.follows = "flake-parts";
