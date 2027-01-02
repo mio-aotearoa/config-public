@@ -11,12 +11,6 @@
     #niri.url = "github:sodiboo/niri-flake";
     # --option extra-substituters https://install.determinate.systems --option extra-trusted-public-keys cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM=
     #determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*"; # https://docs.determinate.systems/guides/advanced-installation#nixos
-    #nixpkgs-2511.url = "github:NixOS/nixpkgs/nixos-25.11";
-    #nixpkgs-2511.url = "github:NixOS/nixpkgs/release-25.11";
-    #nixpkgs-2505.url = "github:NixOS/nixpkgs/release-25.05";
-    #nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
-    #nixpkgs-small.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    #nixpkgs-small.url = "github:NixOS/nixpkgs/6cdc7fc76e8bf7fde9fa43a849fcaaa70e230dee"; # a commit from nixpkgs-unstable
     nixpkgs-stable.url = "https://nixos.org/channels/nixos-26.11/nixexprs.tar.xz";
     nixpkgs-unstable.url = "https://nixos.org/channels/nixos-unstable/nixexprs.tar.zst";
     #nixpkgs-unstable.url = "github:NixOS/nixpkgs/0bb7ec54c8483066ec9d7720e780a5caa71f8612"; # https://hydra.nixos.org/job/nixos/unstable/tested#tabs-constituents
