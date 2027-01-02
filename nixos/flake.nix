@@ -283,7 +283,7 @@
       inputs.flake-compat.follows = "flake-compat";
     };
     # pin niche inputs to avoid bad people taking over.
-    pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts/7ba1cd4a9a72c9c6c272018a63f090f2c912a171";
+    pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts/da796090e8b34326a4aaf0c173df514f135b3907";
     nix-webapps = {
       # pin niche inputs to avoid bad people taking over.
       url = "github:TLATER/nix-webapps/1bb9ee8e3f428575c1c6898ae7af8d96416d696a";
