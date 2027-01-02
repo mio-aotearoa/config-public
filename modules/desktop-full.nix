@@ -249,6 +249,7 @@
           qbittorrent-enhanced
           openlogi
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.pear-desktop_patched # pear-desktop
+          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.meshchatx-desktop
         ];
         systemPackages_hardest = with pkgs; [
           localsend
