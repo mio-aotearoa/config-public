@@ -172,8 +172,8 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     nur = {
-      #url = "github:nix-community/NUR";
-      url = "git+https://github.com/nix-community/NUR.git?shallow=1";
+      url = "github:nix-community/NUR";
+      #url = "git+https://github.com/nix-community/NUR.git?shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
     };
