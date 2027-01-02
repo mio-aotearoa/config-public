@@ -248,13 +248,13 @@
           element-desktop
           qbittorrent-enhanced
           openlogi
-          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.pear-desktop_patched # pear-desktop
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.meshchatx-desktop
         ];
         systemPackages_hardest = with pkgs; [
           localsend
         ];
         systemPackages_clean = [
+          inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.pear-desktop_patched # pear-desktop
           inputs.mio.packages.${pkgs.stdenv.hostPlatform.system}.omnimux
           (if (config.librewolf_firejail or false) then progs.librewolf'_for_firejail else progs.librewolf')
         ];
