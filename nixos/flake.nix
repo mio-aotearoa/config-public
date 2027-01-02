@@ -391,7 +391,7 @@
       ...
     }:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      inherit systems;
+      systems = (import systems);
       imports = [ ./nixos.nix ];
       perSystem =
         { pkgs, ... }:
