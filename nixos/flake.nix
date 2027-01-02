@@ -356,16 +356,27 @@
       url = "github:Lyndeno/apple-fonts.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixpak-apps = {
-      url = "github:Murkiness4095/nix-packages";
-      #inputs.nixpkgs.follows = "nixpkgs";
-      inputs.nixpkgs.url = "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst";
+    /*
+      nixpak-apps = {
+        url = "github:Murkiness4095/nix-packages";
+        #inputs.nixpkgs.follows = "nixpkgs";
+        inputs.nixpkgs.url = "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst";
+        inputs.nixpak.follows = "nixpak";
+        inputs.treefmt-nix.follows = "treefmt-nix";
+        inputs.flake-parts.follows = "flake-parts";
+        inputs.denial.inputs.nixpkgs.follows = "nixpkgs-stable";
+        inputs.denial.inputs.nixpkgsUnstable.follows = "nixpkgs-unstable";
+        inputs.pre-commit-hooks.inputs.flake-compat.follows = "flake-compat";
+      };
+    */
+    ryan4yin = {
+      url = "github:ryan4yin/nix-config";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-stable.follows = "nixpkgs-stable";
+      inputs.home-manager.follows = "home-manager";
+      inputs.disko.follows = "disko";
       inputs.nixpak.follows = "nixpak";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.denial.inputs.nixpkgs.follows = "nixpkgs-stable";
-      inputs.denial.inputs.nixpkgsUnstable.follows = "nixpkgs-unstable";
-      inputs.pre-commit-hooks.inputs.flake-compat.follows = "flake-compat";
+      inputs.llm-agents.follows = "llm-agents";
     };
     nix-framework-fingerprint-led-blink = {
       # pin niche inputs to avoid bad people taking over.
